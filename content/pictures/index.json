@@ -3,112 +3,182 @@
   "id": "classroom-teacher-pupils",
   "kind": "scene",
   "en": "classroom scene | teacher, girl, boy and toy rabbit in a classroom",
-  "vi": "tranh l\u1edbp h\u1ecdc | th\u1ea7y gi\u00e1o, b\u1ea1n g\u00e1i, b\u1ea1n trai v\u00e0 th\u1ecf b\u00f4ng",
+  "vi": "tranh lớp học | thầy giáo, bạn gái, bạn trai và thỏ bông",
   "code": "f1001"
  },
  {
   "id": "board",
   "kind": "card",
   "en": "board | blackboard | chalkboard",
-  "vi": "c\u00e1i b\u1ea3ng | b\u1ea3ng \u0111en",
+  "vi": "cái bảng | bảng đen",
   "code": "f1002"
  },
  {
   "id": "desk",
   "kind": "card",
   "en": "desk | school desk",
-  "vi": "c\u00e1i b\u00e0n | b\u00e0n h\u1ecdc",
+  "vi": "cái bàn | bàn học",
   "code": "f1003"
  },
  {
   "id": "chair",
   "kind": "card",
   "en": "chair | school chair",
-  "vi": "c\u00e1i gh\u1ebf",
+  "vi": "cái ghế",
   "code": "f1004"
  },
  {
   "id": "bag",
   "kind": "card",
   "en": "bag | school bag | backpack",
-  "vi": "c\u00e1i c\u1eb7p | ba l\u00f4",
+  "vi": "cái cặp | ba lô",
   "code": "f1005"
  },
  {
   "id": "book",
   "kind": "card",
   "en": "book",
-  "vi": "quy\u1ec3n s\u00e1ch",
+  "vi": "quyển sách",
   "code": "f1006"
  },
  {
   "id": "pen",
   "kind": "card",
   "en": "pen | ballpoint pen",
-  "vi": "b\u00fat m\u1ef1c | b\u00fat bi",
+  "vi": "bút mực | bút bi",
   "code": "f1007"
  },
  {
   "id": "pencil",
   "kind": "card",
   "en": "pencil",
-  "vi": "b\u00fat ch\u00ec",
+  "vi": "bút chì",
   "code": "f1008"
  },
  {
   "id": "crayon",
   "kind": "card",
   "en": "crayon",
-  "vi": "b\u00fat s\u00e1p m\u00e0u",
+  "vi": "bút sáp màu",
   "code": "f1009"
  },
  {
   "id": "ruler",
   "kind": "card",
   "en": "ruler",
-  "vi": "th\u01b0\u1edbc k\u1ebb",
+  "vi": "thước kẻ",
   "code": "f100a"
  },
  {
   "id": "rubber",
   "kind": "card",
   "en": "rubber | eraser",
-  "vi": "c\u1ee5c t\u1ea9y",
+  "vi": "cục tẩy",
   "code": "f100b"
  },
  {
   "id": "paper",
   "kind": "card",
   "en": "paper | sheet of paper",
-  "vi": "t\u1edd gi\u1ea5y",
+  "vi": "tờ giấy",
   "code": "f100c"
  },
  {
   "id": "teacher",
   "kind": "card",
   "en": "teacher | man teacher | English teacher",
-  "vi": "th\u1ea7y gi\u00e1o | gi\u00e1o vi\u00ean",
+  "vi": "thầy giáo | giáo viên",
   "code": "f100d"
  },
  {
   "id": "eva",
   "kind": "card",
   "en": "girl | pupil | classmate (long brown hair)",
-  "vi": "b\u1ea1n g\u00e1i | h\u1ecdc sinh | b\u1ea1n c\u00f9ng l\u1edbp",
+  "vi": "bạn gái | học sinh | bạn cùng lớp",
   "code": "f100e"
  },
  {
   "id": "mark",
   "kind": "card",
   "en": "boy | pupil | classmate (short black hair)",
-  "vi": "b\u1ea1n trai | h\u1ecdc sinh | b\u1ea1n c\u00f9ng l\u1edbp",
+  "vi": "bạn trai | học sinh | bạn cùng lớp",
   "code": "f100f"
  },
  {
   "id": "rosie",
   "kind": "card",
   "en": "toy rabbit | bunny | rabbit puppet",
-  "vi": "th\u1ecf b\u00f4ng | con th\u1ecf \u0111\u1ed3 ch\u01a1i",
+  "vi": "thỏ bông | con thỏ đồ chơi",
   "code": "f1010"
+ },
+ {
+  "id": "count-1",
+  "kind": "card",
+  "en": "one | 1 | one apples | number one",
+  "vi": "số một | một quả táo",
+  "code": "f1011"
+ },
+ {
+  "id": "count-2",
+  "kind": "card",
+  "en": "two | 2 | two apples | number two",
+  "vi": "số hai | hai quả táo",
+  "code": "f1012"
+ },
+ {
+  "id": "count-3",
+  "kind": "card",
+  "en": "three | 3 | three apples | number three",
+  "vi": "số ba | ba quả táo",
+  "code": "f1013"
+ },
+ {
+  "id": "count-4",
+  "kind": "card",
+  "en": "four | 4 | four apples | number four",
+  "vi": "số bốn | bốn quả táo",
+  "code": "f1014"
+ },
+ {
+  "id": "count-5",
+  "kind": "card",
+  "en": "five | 5 | five apples | number five",
+  "vi": "số năm | năm quả táo",
+  "code": "f1015"
+ },
+ {
+  "id": "count-6",
+  "kind": "card",
+  "en": "six | 6 | six apples | number six",
+  "vi": "số sáu | sáu quả táo",
+  "code": "f1016"
+ },
+ {
+  "id": "count-7",
+  "kind": "card",
+  "en": "seven | 7 | seven apples | number seven",
+  "vi": "số bảy | bảy quả táo",
+  "code": "f1017"
+ },
+ {
+  "id": "count-8",
+  "kind": "card",
+  "en": "eight | 8 | eight apples | number eight",
+  "vi": "số tám | tám quả táo",
+  "code": "f1018"
+ },
+ {
+  "id": "count-9",
+  "kind": "card",
+  "en": "nine | 9 | nine apples | number nine",
+  "vi": "số chín | chín quả táo",
+  "code": "f1019"
+ },
+ {
+  "id": "count-10",
+  "kind": "card",
+  "en": "ten | 10 | ten apples | number ten",
+  "vi": "số mười | mười quả táo",
+  "code": "f101a"
  }
 ]
