@@ -124,7 +124,7 @@ export function activityTexts(kind: PracticeKind, content: unknown, words: Vocab
   for (let seed = 1; seed <= ROUNDS; seed++) {
     const round = buildRound(kind, content, words, seeded(seed));
     for (const q of round.questions) for (const t of spokenTexts(q)) out.add(normText(t));
-    for (const c of round.contexts) if (c.type === "reading") out.add(normText(c.passage));
+    for (const c of round.contexts) if (c.type === "reading" && c.passage) out.add(normText(c.passage));
   }
   out.delete("");
   return [...out];

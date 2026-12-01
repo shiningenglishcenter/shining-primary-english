@@ -121,6 +121,18 @@ describe("listening and reading", () => {
     const bad = { passage: "Hello! My name is Lan. I have a cat.", items: [{ ...quiz[1], answer: "green" }] };
     expect(contentSchemaFor("reading").safeParse(bad).success).toBe(false);
   });
+  it("asks about a scene picture with names and no passage (D68)", () => {
+    const scene = { picture: "f10001", labels: [{ name: "Eva", x: 43.8, y: 38.3 }] };
+    const r = buildRound("reading", { scene, items: quiz }, words, rand);
+    expect(r.contexts).toEqual([{ type: "reading", emoji: null, title: null, passage: "", scene }]);
+    expect(r.questions.map((q) => q.ctx)).toEqual([0, 0]);
+    // Without a picture, the passage is still required.
+    expect(contentSchemaFor("reading").safeParse({ items: quiz }).success).toBe(false);
+    expect(
+      contentSchemaFor("reading").safeParse({ scene: { ...scene, labels: [{ name: "", x: 1, y: 1 }] }, items: quiz })
+        .success,
+    ).toBe(false);
+  });
 });
 
 describe("mixed", () => {

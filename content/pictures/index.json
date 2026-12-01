@@ -1,0 +1,114 @@
+[
+ {
+  "id": "classroom-teacher-pupils",
+  "kind": "scene",
+  "en": "classroom scene | teacher, girl, boy and toy rabbit in a classroom",
+  "vi": "tranh lớp học | thầy giáo, bạn gái, bạn trai và thỏ bông",
+  "code": "f10001"
+ },
+ {
+  "id": "board",
+  "kind": "card",
+  "en": "board | blackboard | chalkboard",
+  "vi": "cái bảng | bảng đen",
+  "code": "f10002"
+ },
+ {
+  "id": "desk",
+  "kind": "card",
+  "en": "desk | school desk",
+  "vi": "cái bàn | bàn học",
+  "code": "f10003"
+ },
+ {
+  "id": "chair",
+  "kind": "card",
+  "en": "chair | school chair",
+  "vi": "cái ghế",
+  "code": "f10004"
+ },
+ {
+  "id": "bag",
+  "kind": "card",
+  "en": "bag | school bag | backpack",
+  "vi": "cái cặp | ba lô",
+  "code": "f10005"
+ },
+ {
+  "id": "book",
+  "kind": "card",
+  "en": "book",
+  "vi": "quyển sách",
+  "code": "f10006"
+ },
+ {
+  "id": "pen",
+  "kind": "card",
+  "en": "pen | ballpoint pen",
+  "vi": "bút mực | bút bi",
+  "code": "f10007"
+ },
+ {
+  "id": "pencil",
+  "kind": "card",
+  "en": "pencil",
+  "vi": "bút chì",
+  "code": "f10008"
+ },
+ {
+  "id": "crayon",
+  "kind": "card",
+  "en": "crayon",
+  "vi": "bút sáp màu",
+  "code": "f10009"
+ },
+ {
+  "id": "ruler",
+  "kind": "card",
+  "en": "ruler",
+  "vi": "thước kẻ",
+  "code": "f1000a"
+ },
+ {
+  "id": "rubber",
+  "kind": "card",
+  "en": "rubber | eraser",
+  "vi": "cục tẩy",
+  "code": "f1000b"
+ },
+ {
+  "id": "paper",
+  "kind": "card",
+  "en": "paper | sheet of paper",
+  "vi": "tờ giấy",
+  "code": "f1000c"
+ },
+ {
+  "id": "teacher",
+  "kind": "card",
+  "en": "teacher | man teacher | English teacher",
+  "vi": "thầy giáo | giáo viên",
+  "code": "f1000d"
+ },
+ {
+  "id": "eva",
+  "kind": "card",
+  "en": "girl | pupil | classmate (long brown hair)",
+  "vi": "bạn gái | học sinh | bạn cùng lớp",
+  "code": "f1000e"
+ },
+ {
+  "id": "mark",
+  "kind": "card",
+  "en": "boy | pupil | classmate (short black hair)",
+  "vi": "bạn trai | học sinh | bạn cùng lớp",
+  "code": "f1000f"
+ },
+ {
+  "id": "rosie",
+  "kind": "card",
+  "en": "toy rabbit | bunny | rabbit puppet",
+  "vi": "thỏ bông | con thỏ đồ chơi",
+  "code": "f10010"
+ }
+]
