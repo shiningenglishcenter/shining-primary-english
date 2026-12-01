@@ -83,34 +83,41 @@ if (cost > maxCredits) {
   process.exit(1);
 }
 
-const tasks = await Promise.all(
-  todo.map(async (j) => {
-    const r = await api("POST", "/v1/common_task/text2image/task/submit", {
-      model: MODEL,
-      prompt: j.prompt,
-      aspectRatio: j.aspectRatio,
-      resolution: "1K",
-      generateCount: 1,
-    });
-    return { j, taskId: r.taskId as string };
-  }),
-);
+// A few at a time: the shared pool queues the rest anyway, and a failure costs less.
+const BATCH = 8;
 let spent = 0;
-for (const { j, taskId } of tasks) {
-  let res;
-  for (let i = 0; i < 100; i++) {
-    await new Promise((r) => setTimeout(r, 5000));
-    res = await api("GET", `/v1/common_task/text2image/task/query?taskId=${taskId}`);
-    if (!["init", "running", "pending", "queued"].includes(res.status)) break;
+for (let start = 0; start < todo.length; start += BATCH) {
+  const tasks = await Promise.all(
+    todo.slice(start, start + BATCH).map(async (j) => {
+      const r = await api("POST", "/v1/common_task/text2image/task/submit", {
+        model: MODEL,
+        prompt: j.prompt,
+        aspectRatio: j.aspectRatio,
+        resolution: "1K",
+        generateCount: 1,
+      });
+      return { j, taskId: r.taskId as string };
+    }),
+  );
+  for (const { j, taskId } of tasks) {
+    let res;
+    for (let i = 0; i < 120; i++) {
+      await new Promise((r) => setTimeout(r, 5000));
+      res = await api("GET", `/v1/common_task/text2image/task/query?taskId=${taskId}`);
+      if (!["init", "running", "pending", "queued"].includes(res.status)) break;
+    }
+    const url = res?.images?.[0]?.filePath;
+    if (res?.status !== "success" || !url) {
+      console.error(`${j.id}: ${res?.status} ${res?.errorMsg ?? ""}`);
+      continue;
+    }
+    writeFileSync(join(out, `${j.id}.png`), Buffer.from(await (await fetch(url)).arrayBuffer()));
+    writeFileSync(
+      join(out, `${j.id}.json`),
+      JSON.stringify({ hash: j.hash, model: MODEL, prompt: j.prompt, taskId, cost: res.costCredit }, null, 1),
+    );
+    spent += res.costCredit ?? 0;
+    console.warn(`${j.id}: ok`);
   }
-  const url = res?.images?.[0]?.filePath;
-  if (res?.status !== "success" || !url) {
-    console.error(`${j.id}: ${res?.status} ${res?.errorMsg ?? ""}`);
-    continue;
-  }
-  writeFileSync(join(out, `${j.id}.png`), Buffer.from(await (await fetch(url)).arrayBuffer()));
-  writeFileSync(join(out, `${j.id}.json`), JSON.stringify({ hash: j.hash, model: MODEL, prompt: j.prompt, taskId, cost: res.costCredit }, null, 1));
-  spent += res.costCredit ?? 0;
-  console.warn(`${j.id}: ok`);
 }
 console.warn(`spent ${spent} credits`);
