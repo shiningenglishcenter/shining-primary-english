@@ -29,7 +29,7 @@ show the owner before changing data, book content never in the repo.
    Character portraits can be cropped from the scene (free, same faces).
 6. **Review page** for the owner: old picture → new picture, numbered (Artifact).
 7. **Add to the library**: `node scripts/add-pictures.mts <png dir> list.json`
-   (ids + English/Vietnamese search words) → codes `f1xxxx`. Commit `content/pictures`.
+   (ids + English/Vietnamese search words) → codes `f1xxx` (5 hex digits; Unicode stops at 10ffff, so never longer). Commit `content/pictures`.
 8. **Apply**: SQL that swaps picture codes only where the row is unchanged
    (`where … and emoji = '<old>'` / `and content = '<old json>'::jsonb`), new scene
    activities as **draft**. Book units → private SQL file sent to the owner; run it only

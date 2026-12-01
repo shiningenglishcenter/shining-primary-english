@@ -1,7 +1,7 @@
 /**
  * Adds generated pictures (scripts/gen-pictures.mts) to the picture library
  * (D68): content/pictures/<code>.webp + index.json. Codes are private-use
- * "f1xxxx", so the database and the editor treat them like emoji codes;
+ * "f1xxx", so the database and the editor treat them like emoji codes;
  * scripts/copy-emoji.mjs serves them from /emoji/ and lists them first in the
  * editor's picker. Only ORIGINAL generated pictures belong here (public repo).
  *
@@ -24,7 +24,7 @@ const lib = join(import.meta.dirname, "..", "content", "pictures");
 mkdirSync(lib, { recursive: true });
 const indexFile = join(lib, "index.json");
 const index: Entry[] = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) : [];
-let next = index.reduce((m, e) => Math.max(m, parseInt(e.code, 16)), 0xf10000) + 1;
+let next = index.reduce((m, e) => Math.max(m, parseInt(e.code, 16)), 0xf1000) + 1;
 
 const out: Record<string, string> = {};
 for (const item of JSON.parse(readFileSync(listFile, "utf8")) as Omit<Entry, "code">[]) {

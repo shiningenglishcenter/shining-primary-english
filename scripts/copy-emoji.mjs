@@ -17,7 +17,7 @@ if (!existsSync(from)) {
 const files = readdirSync(from).filter((f) => f.endsWith(".webp"));
 mkdirSync(to, { recursive: true });
 // Composed pictures (f000x.webp, make-pictures.mjs) and the picture library
-// (f1xxxx.webp, content/pictures) live here too: don't count them.
+// (f1xxx.webp, content/pictures) live here too: don't count them.
 if (readdirSync(to).filter((f) => f.endsWith(".webp") && !f.startsWith("f")).length !== files.length) {
   cpSync(from, to, { recursive: true });
 }

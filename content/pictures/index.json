@@ -3,112 +3,112 @@
   "id": "classroom-teacher-pupils",
   "kind": "scene",
   "en": "classroom scene | teacher, girl, boy and toy rabbit in a classroom",
-  "vi": "tranh lớp học | thầy giáo, bạn gái, bạn trai và thỏ bông",
-  "code": "f10001"
+  "vi": "tranh l\u1edbp h\u1ecdc | th\u1ea7y gi\u00e1o, b\u1ea1n g\u00e1i, b\u1ea1n trai v\u00e0 th\u1ecf b\u00f4ng",
+  "code": "f1001"
  },
  {
   "id": "board",
   "kind": "card",
   "en": "board | blackboard | chalkboard",
-  "vi": "cái bảng | bảng đen",
-  "code": "f10002"
+  "vi": "c\u00e1i b\u1ea3ng | b\u1ea3ng \u0111en",
+  "code": "f1002"
  },
  {
   "id": "desk",
   "kind": "card",
   "en": "desk | school desk",
-  "vi": "cái bàn | bàn học",
-  "code": "f10003"
+  "vi": "c\u00e1i b\u00e0n | b\u00e0n h\u1ecdc",
+  "code": "f1003"
  },
  {
   "id": "chair",
   "kind": "card",
   "en": "chair | school chair",
-  "vi": "cái ghế",
-  "code": "f10004"
+  "vi": "c\u00e1i gh\u1ebf",
+  "code": "f1004"
  },
  {
   "id": "bag",
   "kind": "card",
   "en": "bag | school bag | backpack",
-  "vi": "cái cặp | ba lô",
-  "code": "f10005"
+  "vi": "c\u00e1i c\u1eb7p | ba l\u00f4",
+  "code": "f1005"
  },
  {
   "id": "book",
   "kind": "card",
   "en": "book",
-  "vi": "quyển sách",
-  "code": "f10006"
+  "vi": "quy\u1ec3n s\u00e1ch",
+  "code": "f1006"
  },
  {
   "id": "pen",
   "kind": "card",
   "en": "pen | ballpoint pen",
-  "vi": "bút mực | bút bi",
-  "code": "f10007"
+  "vi": "b\u00fat m\u1ef1c | b\u00fat bi",
+  "code": "f1007"
  },
  {
   "id": "pencil",
   "kind": "card",
   "en": "pencil",
-  "vi": "bút chì",
-  "code": "f10008"
+  "vi": "b\u00fat ch\u00ec",
+  "code": "f1008"
  },
  {
   "id": "crayon",
   "kind": "card",
   "en": "crayon",
-  "vi": "bút sáp màu",
-  "code": "f10009"
+  "vi": "b\u00fat s\u00e1p m\u00e0u",
+  "code": "f1009"
  },
  {
   "id": "ruler",
   "kind": "card",
   "en": "ruler",
-  "vi": "thước kẻ",
-  "code": "f1000a"
+  "vi": "th\u01b0\u1edbc k\u1ebb",
+  "code": "f100a"
  },
  {
   "id": "rubber",
   "kind": "card",
   "en": "rubber | eraser",
-  "vi": "cục tẩy",
-  "code": "f1000b"
+  "vi": "c\u1ee5c t\u1ea9y",
+  "code": "f100b"
  },
  {
   "id": "paper",
   "kind": "card",
   "en": "paper | sheet of paper",
-  "vi": "tờ giấy",
-  "code": "f1000c"
+  "vi": "t\u1edd gi\u1ea5y",
+  "code": "f100c"
  },
  {
   "id": "teacher",
   "kind": "card",
   "en": "teacher | man teacher | English teacher",
-  "vi": "thầy giáo | giáo viên",
-  "code": "f1000d"
+  "vi": "th\u1ea7y gi\u00e1o | gi\u00e1o vi\u00ean",
+  "code": "f100d"
  },
  {
   "id": "eva",
   "kind": "card",
   "en": "girl | pupil | classmate (long brown hair)",
-  "vi": "bạn gái | học sinh | bạn cùng lớp",
-  "code": "f1000e"
+  "vi": "b\u1ea1n g\u00e1i | h\u1ecdc sinh | b\u1ea1n c\u00f9ng l\u1edbp",
+  "code": "f100e"
  },
  {
   "id": "mark",
   "kind": "card",
   "en": "boy | pupil | classmate (short black hair)",
-  "vi": "bạn trai | học sinh | bạn cùng lớp",
-  "code": "f1000f"
+  "vi": "b\u1ea1n trai | h\u1ecdc sinh | b\u1ea1n c\u00f9ng l\u1edbp",
+  "code": "f100f"
  },
  {
   "id": "rosie",
   "kind": "card",
   "en": "toy rabbit | bunny | rabbit puppet",
-  "vi": "thỏ bông | con thỏ đồ chơi",
-  "code": "f10010"
+  "vi": "th\u1ecf b\u00f4ng | con th\u1ecf \u0111\u1ed3 ch\u01a1i",
+  "code": "f1010"
  }
 ]

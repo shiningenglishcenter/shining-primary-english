@@ -122,7 +122,7 @@ describe("listening and reading", () => {
     expect(contentSchemaFor("reading").safeParse(bad).success).toBe(false);
   });
   it("asks about a scene picture with names and no passage (D68)", () => {
-    const scene = { picture: "f10001", labels: [{ name: "Eva", x: 43.8, y: 38.3 }] };
+    const scene = { picture: "f1001", labels: [{ name: "Eva", x: 43.8, y: 38.3 }] };
     const r = buildRound("reading", { scene, items: quiz }, words, rand);
     expect(r.contexts).toEqual([{ type: "reading", emoji: null, title: null, passage: "", scene }]);
     expect(r.questions.map((q) => q.ctx)).toEqual([0, 0]);
