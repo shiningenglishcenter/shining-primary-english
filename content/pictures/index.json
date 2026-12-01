@@ -180,5 +180,1363 @@
   "en": "ten | 10 | ten apples | number ten",
   "vi": "số mười | mười quả táo",
   "code": "f101a"
+ },
+ {
+  "id": "alien",
+  "kind": "card",
+  "en": "alien",
+  "vi": "người ngoài hành tinh",
+  "code": "f101b"
+ },
+ {
+  "id": "apple",
+  "kind": "card",
+  "en": "apple",
+  "vi": "quả táo",
+  "code": "f101c"
+ },
+ {
+  "id": "arm",
+  "kind": "card",
+  "en": "arm",
+  "vi": "cánh tay",
+  "code": "f101d"
+ },
+ {
+  "id": "armchair",
+  "kind": "card",
+  "en": "armchair",
+  "vi": "ghế bành",
+  "code": "f101e"
+ },
+ {
+  "id": "baby",
+  "kind": "card",
+  "en": "baby",
+  "vi": "em bé",
+  "code": "f101f"
+ },
+ {
+  "id": "badminton",
+  "kind": "card",
+  "en": "badminton",
+  "vi": "cầu lông",
+  "code": "f1020"
+ },
+ {
+  "id": "ball",
+  "kind": "card",
+  "en": "ball",
+  "vi": "quả bóng",
+  "code": "f1021"
+ },
+ {
+  "id": "banana",
+  "kind": "card",
+  "en": "banana",
+  "vi": "quả chuối",
+  "code": "f1022"
+ },
+ {
+  "id": "baseball",
+  "kind": "card",
+  "en": "baseball",
+  "vi": "bóng chày",
+  "code": "f1023"
+ },
+ {
+  "id": "basketball",
+  "kind": "card",
+  "en": "basketball",
+  "vi": "bóng rổ | chơi bóng rổ",
+  "code": "f1024"
+ },
+ {
+  "id": "bat",
+  "kind": "card",
+  "en": "bat",
+  "vi": "cây gậy | gậy bóng",
+  "code": "f1025"
+ },
+ {
+  "id": "bath",
+  "kind": "card",
+  "en": "bath",
+  "vi": "bồn tắm",
+  "code": "f1026"
+ },
+ {
+  "id": "bathroom",
+  "kind": "card",
+  "en": "bathroom",
+  "vi": "phòng tắm",
+  "code": "f1027"
+ },
+ {
+  "id": "bear",
+  "kind": "card",
+  "en": "bear",
+  "vi": "con gấu",
+  "code": "f1028"
+ },
+ {
+  "id": "bed",
+  "kind": "card",
+  "en": "bed",
+  "vi": "cái giường",
+  "code": "f1029"
+ },
+ {
+  "id": "bedroom",
+  "kind": "card",
+  "en": "bedroom",
+  "vi": "phòng ngủ",
+  "code": "f102a"
+ },
+ {
+  "id": "bike",
+  "kind": "card",
+  "en": "bike",
+  "vi": "xe đạp",
+  "code": "f102b"
+ },
+ {
+  "id": "bird",
+  "kind": "card",
+  "en": "bird",
+  "vi": "con chim",
+  "code": "f102c"
+ },
+ {
+  "id": "birthday-cake",
+  "kind": "card",
+  "en": "birthday cake",
+  "vi": "bánh sinh nhật | sinh nhật",
+  "code": "f102d"
+ },
+ {
+  "id": "black-cat",
+  "kind": "card",
+  "en": "black cat",
+  "vi": "mèo đen",
+  "code": "f102e"
+ },
+ {
+  "id": "body",
+  "kind": "card",
+  "en": "body",
+  "vi": "cơ thể",
+  "code": "f102f"
+ },
+ {
+  "id": "bookcase",
+  "kind": "card",
+  "en": "bookcase",
+  "vi": "giá sách",
+  "code": "f1030"
+ },
+ {
+  "id": "bouncing",
+  "kind": "card",
+  "en": "bouncing",
+  "vi": "đập bóng | nảy bóng",
+  "code": "f1031"
+ },
+ {
+  "id": "box",
+  "kind": "card",
+  "en": "box",
+  "vi": "cái hộp",
+  "code": "f1032"
+ },
+ {
+  "id": "cake",
+  "kind": "card",
+  "en": "cake",
+  "vi": "bánh ngọt",
+  "code": "f1033"
+ },
+ {
+  "id": "cap",
+  "kind": "card",
+  "en": "cap",
+  "vi": "mũ lưỡi trai",
+  "code": "f1034"
+ },
+ {
+  "id": "cat",
+  "kind": "card",
+  "en": "cat",
+  "vi": "con mèo",
+  "code": "f1035"
+ },
+ {
+  "id": "catching",
+  "kind": "card",
+  "en": "catching",
+  "vi": "bắt bóng",
+  "code": "f1036"
+ },
+ {
+  "id": "chicken",
+  "kind": "card",
+  "en": "chicken",
+  "vi": "con gà",
+  "code": "f1037"
+ },
+ {
+  "id": "chocolate",
+  "kind": "card",
+  "en": "chocolate",
+  "vi": "sô-cô-la",
+  "code": "f1038"
+ },
+ {
+  "id": "coconut",
+  "kind": "card",
+  "en": "coconut",
+  "vi": "quả dừa",
+  "code": "f1039"
+ },
+ {
+  "id": "colour-black",
+  "kind": "card",
+  "en": "black | colour black",
+  "vi": "màu đen",
+  "code": "f103a"
+ },
+ {
+  "id": "colour-blue",
+  "kind": "card",
+  "en": "blue | colour blue",
+  "vi": "màu xanh dương",
+  "code": "f103b"
+ },
+ {
+  "id": "colour-brown",
+  "kind": "card",
+  "en": "brown | colour brown",
+  "vi": "màu nâu",
+  "code": "f103c"
+ },
+ {
+  "id": "colour-green",
+  "kind": "card",
+  "en": "green | colour green",
+  "vi": "màu xanh lá",
+  "code": "f103d"
+ },
+ {
+  "id": "colour-grey",
+  "kind": "card",
+  "en": "grey | colour grey",
+  "vi": "màu xám",
+  "code": "f103e"
+ },
+ {
+  "id": "colour-orange",
+  "kind": "card",
+  "en": "orange | colour orange",
+  "vi": "màu cam",
+  "code": "f103f"
+ },
+ {
+  "id": "colour-pink",
+  "kind": "card",
+  "en": "pink | colour pink",
+  "vi": "màu hồng",
+  "code": "f1040"
+ },
+ {
+  "id": "colour-purple",
+  "kind": "card",
+  "en": "purple | colour purple",
+  "vi": "màu tím",
+  "code": "f1041"
+ },
+ {
+  "id": "colour-red",
+  "kind": "card",
+  "en": "red | colour red",
+  "vi": "màu đỏ",
+  "code": "f1042"
+ },
+ {
+  "id": "colour-white",
+  "kind": "card",
+  "en": "white | colour white",
+  "vi": "màu trắng",
+  "code": "f1043"
+ },
+ {
+  "id": "colour-yellow",
+  "kind": "card",
+  "en": "yellow | colour yellow",
+  "vi": "màu vàng",
+  "code": "f1044"
+ },
+ {
+  "id": "count-11",
+  "kind": "card",
+  "en": "eleven | 11 | eleven apples",
+  "vi": "số mười một",
+  "code": "f1045"
+ },
+ {
+  "id": "count-12",
+  "kind": "card",
+  "en": "twelve | 12 | twelve apples",
+  "vi": "số mười hai",
+  "code": "f1046"
+ },
+ {
+  "id": "count-13",
+  "kind": "card",
+  "en": "thirteen | 13 | thirteen apples",
+  "vi": "số mười ba",
+  "code": "f1047"
+ },
+ {
+  "id": "count-14",
+  "kind": "card",
+  "en": "fourteen | 14 | fourteen apples",
+  "vi": "số mười bốn",
+  "code": "f1048"
+ },
+ {
+  "id": "count-15",
+  "kind": "card",
+  "en": "fifteen | 15 | fifteen apples",
+  "vi": "số mười lăm",
+  "code": "f1049"
+ },
+ {
+  "id": "count-16",
+  "kind": "card",
+  "en": "sixteen | 16 | sixteen apples",
+  "vi": "số mười sáu",
+  "code": "f104a"
+ },
+ {
+  "id": "count-17",
+  "kind": "card",
+  "en": "seventeen | 17 | seventeen apples",
+  "vi": "số mười bảy",
+  "code": "f104b"
+ },
+ {
+  "id": "count-18",
+  "kind": "card",
+  "en": "eighteen | 18 | eighteen apples",
+  "vi": "số mười tám",
+  "code": "f104c"
+ },
+ {
+  "id": "count-19",
+  "kind": "card",
+  "en": "nineteen | 19 | nineteen apples",
+  "vi": "số mười chín",
+  "code": "f104d"
+ },
+ {
+  "id": "count-20",
+  "kind": "card",
+  "en": "twenty | 20 | twenty apples",
+  "vi": "số hai mươi",
+  "code": "f104e"
+ },
+ {
+  "id": "cow",
+  "kind": "card",
+  "en": "cow",
+  "vi": "con bò",
+  "code": "f104f"
+ },
+ {
+  "id": "crocodile",
+  "kind": "card",
+  "en": "crocodile",
+  "vi": "cá sấu",
+  "code": "f1050"
+ },
+ {
+  "id": "cupboard",
+  "kind": "card",
+  "en": "cupboard",
+  "vi": "tủ",
+  "code": "f1051"
+ },
+ {
+  "id": "dad",
+  "kind": "card",
+  "en": "dad",
+  "vi": "bố | người đàn ông",
+  "code": "f1052"
+ },
+ {
+  "id": "dining-room",
+  "kind": "card",
+  "en": "dining room",
+  "vi": "phòng ăn",
+  "code": "f1053"
+ },
+ {
+  "id": "dog",
+  "kind": "card",
+  "en": "dog",
+  "vi": "con chó",
+  "code": "f1054"
+ },
+ {
+  "id": "donkey",
+  "kind": "card",
+  "en": "donkey",
+  "vi": "con lừa",
+  "code": "f1055"
+ },
+ {
+  "id": "door",
+  "kind": "card",
+  "en": "door",
+  "vi": "cửa ra vào",
+  "code": "f1056"
+ },
+ {
+  "id": "dress",
+  "kind": "card",
+  "en": "dress",
+  "vi": "váy liền",
+  "code": "f1057"
+ },
+ {
+  "id": "drink",
+  "kind": "card",
+  "en": "drink",
+  "vi": "đồ uống",
+  "code": "f1058"
+ },
+ {
+  "id": "duck",
+  "kind": "card",
+  "en": "duck",
+  "vi": "con vịt",
+  "code": "f1059"
+ },
+ {
+  "id": "ear",
+  "kind": "card",
+  "en": "ear",
+  "vi": "tai",
+  "code": "f105a"
+ },
+ {
+  "id": "elephant",
+  "kind": "card",
+  "en": "elephant",
+  "vi": "con voi",
+  "code": "f105b"
+ },
+ {
+  "id": "eye",
+  "kind": "card",
+  "en": "eye",
+  "vi": "mắt",
+  "code": "f105c"
+ },
+ {
+  "id": "face",
+  "kind": "card",
+  "en": "face",
+  "vi": "khuôn mặt",
+  "code": "f105d"
+ },
+ {
+  "id": "family",
+  "kind": "card",
+  "en": "family",
+  "vi": "gia đình",
+  "code": "f105e"
+ },
+ {
+  "id": "fish",
+  "kind": "card",
+  "en": "fish",
+  "vi": "con cá",
+  "code": "f105f"
+ },
+ {
+  "id": "flat",
+  "kind": "card",
+  "en": "flat",
+  "vi": "căn hộ | chung cư",
+  "code": "f1060"
+ },
+ {
+  "id": "floor",
+  "kind": "card",
+  "en": "floor",
+  "vi": "sàn nhà",
+  "code": "f1061"
+ },
+ {
+  "id": "flying-kite",
+  "kind": "card",
+  "en": "flying kite",
+  "vi": "thả diều",
+  "code": "f1062"
+ },
+ {
+  "id": "food",
+  "kind": "card",
+  "en": "food",
+  "vi": "thức ăn",
+  "code": "f1063"
+ },
+ {
+  "id": "foot",
+  "kind": "card",
+  "en": "foot",
+  "vi": "bàn chân",
+  "code": "f1064"
+ },
+ {
+  "id": "friends",
+  "kind": "card",
+  "en": "friends",
+  "vi": "bạn bè | các bạn nhỏ",
+  "code": "f1065"
+ },
+ {
+  "id": "frog",
+  "kind": "card",
+  "en": "frog",
+  "vi": "con ếch",
+  "code": "f1066"
+ },
+ {
+  "id": "fruit",
+  "kind": "card",
+  "en": "fruit",
+  "vi": "hoa quả",
+  "code": "f1067"
+ },
+ {
+  "id": "funny",
+  "kind": "card",
+  "en": "funny",
+  "vi": "buồn cười | chú hề",
+  "code": "f1068"
+ },
+ {
+  "id": "game",
+  "kind": "card",
+  "en": "game",
+  "vi": "trò chơi",
+  "code": "f1069"
+ },
+ {
+  "id": "garden",
+  "kind": "card",
+  "en": "garden",
+  "vi": "khu vườn",
+  "code": "f106a"
+ },
+ {
+  "id": "giraffe",
+  "kind": "card",
+  "en": "giraffe",
+  "vi": "hươu cao cổ",
+  "code": "f106b"
+ },
+ {
+  "id": "glasses",
+  "kind": "card",
+  "en": "glasses",
+  "vi": "kính",
+  "code": "f106c"
+ },
+ {
+  "id": "goat",
+  "kind": "card",
+  "en": "goat",
+  "vi": "con dê",
+  "code": "f106d"
+ },
+ {
+  "id": "goodbye",
+  "kind": "card",
+  "en": "goodbye",
+  "vi": "tạm biệt",
+  "code": "f106e"
+ },
+ {
+  "id": "grandma",
+  "kind": "card",
+  "en": "grandma",
+  "vi": "bà",
+  "code": "f106f"
+ },
+ {
+  "id": "grandpa",
+  "kind": "card",
+  "en": "grandpa",
+  "vi": "ông",
+  "code": "f1070"
+ },
+ {
+  "id": "grapes",
+  "kind": "card",
+  "en": "grapes",
+  "vi": "quả nho",
+  "code": "f1071"
+ },
+ {
+  "id": "hair",
+  "kind": "card",
+  "en": "hair",
+  "vi": "tóc",
+  "code": "f1072"
+ },
+ {
+  "id": "hall",
+  "kind": "card",
+  "en": "hall",
+  "vi": "sảnh | hành lang",
+  "code": "f1073"
+ },
+ {
+  "id": "hand",
+  "kind": "card",
+  "en": "hand",
+  "vi": "bàn tay",
+  "code": "f1074"
+ },
+ {
+  "id": "handbag",
+  "kind": "card",
+  "en": "handbag",
+  "vi": "túi xách",
+  "code": "f1075"
+ },
+ {
+  "id": "happy",
+  "kind": "card",
+  "en": "happy",
+  "vi": "vui vẻ",
+  "code": "f1076"
+ },
+ {
+  "id": "hat",
+  "kind": "card",
+  "en": "hat",
+  "vi": "mũ",
+  "code": "f1077"
+ },
+ {
+  "id": "head",
+  "kind": "card",
+  "en": "head",
+  "vi": "đầu",
+  "code": "f1078"
+ },
+ {
+  "id": "hippo",
+  "kind": "card",
+  "en": "hippo",
+  "vi": "hà mã",
+  "code": "f1079"
+ },
+ {
+  "id": "hockey",
+  "kind": "card",
+  "en": "hockey",
+  "vi": "khúc côn cầu",
+  "code": "f107a"
+ },
+ {
+  "id": "home",
+  "kind": "card",
+  "en": "home",
+  "vi": "nhà | tổ ấm",
+  "code": "f107b"
+ },
+ {
+  "id": "horse",
+  "kind": "card",
+  "en": "horse",
+  "vi": "con ngựa",
+  "code": "f107c"
+ },
+ {
+  "id": "house",
+  "kind": "card",
+  "en": "house",
+  "vi": "ngôi nhà",
+  "code": "f107d"
+ },
+ {
+  "id": "ice-cream",
+  "kind": "card",
+  "en": "ice cream",
+  "vi": "kem",
+  "code": "f107e"
+ },
+ {
+  "id": "jacket",
+  "kind": "card",
+  "en": "jacket",
+  "vi": "áo khoác",
+  "code": "f107f"
+ },
+ {
+  "id": "jeans",
+  "kind": "card",
+  "en": "jeans",
+  "vi": "quần bò",
+  "code": "f1080"
+ },
+ {
+  "id": "juice",
+  "kind": "card",
+  "en": "juice",
+  "vi": "nước ép",
+  "code": "f1081"
+ },
+ {
+  "id": "jumping",
+  "kind": "card",
+  "en": "jumping",
+  "vi": "nhảy",
+  "code": "f1082"
+ },
+ {
+  "id": "kicking",
+  "kind": "card",
+  "en": "kicking",
+  "vi": "đá bóng",
+  "code": "f1083"
+ },
+ {
+  "id": "kitchen",
+  "kind": "card",
+  "en": "kitchen",
+  "vi": "nhà bếp",
+  "code": "f1084"
+ },
+ {
+  "id": "kite",
+  "kind": "card",
+  "en": "kite",
+  "vi": "con diều",
+  "code": "f1085"
+ },
+ {
+  "id": "kiwi",
+  "kind": "card",
+  "en": "kiwi",
+  "vi": "quả kiwi",
+  "code": "f1086"
+ },
+ {
+  "id": "lamp",
+  "kind": "card",
+  "en": "lamp",
+  "vi": "đèn",
+  "code": "f1087"
+ },
+ {
+  "id": "leg",
+  "kind": "card",
+  "en": "leg",
+  "vi": "chân",
+  "code": "f1088"
+ },
+ {
+  "id": "lemon",
+  "kind": "card",
+  "en": "lemon",
+  "vi": "quả chanh vàng",
+  "code": "f1089"
+ },
+ {
+  "id": "lemonade",
+  "kind": "card",
+  "en": "lemonade",
+  "vi": "nước chanh",
+  "code": "f108a"
+ },
+ {
+  "id": "lime",
+  "kind": "card",
+  "en": "lime",
+  "vi": "quả chanh xanh",
+  "code": "f108b"
+ },
+ {
+  "id": "living-room",
+  "kind": "card",
+  "en": "living room",
+  "vi": "phòng khách",
+  "code": "f108c"
+ },
+ {
+  "id": "lizard",
+  "kind": "card",
+  "en": "lizard",
+  "vi": "thằn lằn",
+  "code": "f108d"
+ },
+ {
+  "id": "mango",
+  "kind": "card",
+  "en": "mango",
+  "vi": "quả xoài",
+  "code": "f108e"
+ },
+ {
+  "id": "mat",
+  "kind": "card",
+  "en": "mat",
+  "vi": "tấm thảm chùi chân",
+  "code": "f108f"
+ },
+ {
+  "id": "milk",
+  "kind": "card",
+  "en": "milk",
+  "vi": "sữa",
+  "code": "f1090"
+ },
+ {
+  "id": "mirror",
+  "kind": "card",
+  "en": "mirror",
+  "vi": "gương",
+  "code": "f1091"
+ },
+ {
+  "id": "monkey",
+  "kind": "card",
+  "en": "monkey",
+  "vi": "con khỉ",
+  "code": "f1092"
+ },
+ {
+  "id": "mouse",
+  "kind": "card",
+  "en": "mouse",
+  "vi": "con chuột",
+  "code": "f1093"
+ },
+ {
+  "id": "mouth",
+  "kind": "card",
+  "en": "mouth",
+  "vi": "miệng",
+  "code": "f1094"
+ },
+ {
+  "id": "mum",
+  "kind": "card",
+  "en": "mum",
+  "vi": "mẹ | người phụ nữ",
+  "code": "f1095"
+ },
+ {
+  "id": "nice",
+  "kind": "card",
+  "en": "nice",
+  "vi": "tốt bụng | dễ thương",
+  "code": "f1096"
+ },
+ {
+  "id": "nose",
+  "kind": "card",
+  "en": "nose",
+  "vi": "mũi",
+  "code": "f1097"
+ },
+ {
+  "id": "old",
+  "kind": "card",
+  "en": "old",
+  "vi": "già",
+  "code": "f1098"
+ },
+ {
+  "id": "orange",
+  "kind": "card",
+  "en": "orange",
+  "vi": "quả cam",
+  "code": "f1099"
+ },
+ {
+  "id": "painting",
+  "kind": "card",
+  "en": "painting",
+  "vi": "vẽ tranh",
+  "code": "f109a"
+ },
+ {
+  "id": "palette",
+  "kind": "card",
+  "en": "palette",
+  "vi": "màu sắc | bảng màu",
+  "code": "f109b"
+ },
+ {
+  "id": "park",
+  "kind": "card",
+  "en": "park",
+  "vi": "công viên",
+  "code": "f109c"
+ },
+ {
+  "id": "pear",
+  "kind": "card",
+  "en": "pear",
+  "vi": "quả lê",
+  "code": "f109d"
+ },
+ {
+  "id": "picture-frame",
+  "kind": "card",
+  "en": "picture frame",
+  "vi": "bức tranh",
+  "code": "f109e"
+ },
+ {
+  "id": "pineapple",
+  "kind": "card",
+  "en": "pineapple",
+  "vi": "quả dứa",
+  "code": "f109f"
+ },
+ {
+  "id": "playing",
+  "kind": "card",
+  "en": "playing",
+  "vi": "chơi",
+  "code": "f10a0"
+ },
+ {
+  "id": "polar-bear",
+  "kind": "card",
+  "en": "polar bear",
+  "vi": "gấu Bắc Cực",
+  "code": "f10a1"
+ },
+ {
+  "id": "prep-behind",
+  "kind": "card",
+  "en": "behind",
+  "vi": "phía sau",
+  "code": "f10a2"
+ },
+ {
+  "id": "prep-between",
+  "kind": "card",
+  "en": "between",
+  "vi": "ở giữa",
+  "code": "f10a3"
+ },
+ {
+  "id": "prep-front",
+  "kind": "card",
+  "en": "front",
+  "vi": "phía trước",
+  "code": "f10a4"
+ },
+ {
+  "id": "prep-in",
+  "kind": "card",
+  "en": "in",
+  "vi": "ở trong",
+  "code": "f10a5"
+ },
+ {
+  "id": "prep-next",
+  "kind": "card",
+  "en": "next",
+  "vi": "bên cạnh",
+  "code": "f10a6"
+ },
+ {
+  "id": "prep-on",
+  "kind": "card",
+  "en": "on",
+  "vi": "ở trên",
+  "code": "f10a7"
+ },
+ {
+  "id": "prep-under",
+  "kind": "card",
+  "en": "under",
+  "vi": "ở dưới",
+  "code": "f10a8"
+ },
+ {
+  "id": "riding",
+  "kind": "card",
+  "en": "riding",
+  "vi": "đạp xe",
+  "code": "f10a9"
+ },
+ {
+  "id": "room",
+  "kind": "card",
+  "en": "room",
+  "vi": "căn phòng",
+  "code": "f10aa"
+ },
+ {
+  "id": "rug",
+  "kind": "card",
+  "en": "rug",
+  "vi": "tấm thảm",
+  "code": "f10ab"
+ },
+ {
+  "id": "running",
+  "kind": "card",
+  "en": "running",
+  "vi": "chạy",
+  "code": "f10ac"
+ },
+ {
+  "id": "sad",
+  "kind": "card",
+  "en": "sad",
+  "vi": "buồn",
+  "code": "f10ad"
+ },
+ {
+  "id": "scary",
+  "kind": "card",
+  "en": "scary",
+  "vi": "đáng sợ | con ma",
+  "code": "f10ae"
+ },
+ {
+  "id": "st00-scene",
+  "kind": "scene",
+  "en": "scene | school playground",
+  "vi": "tranh cảnh | school playground",
+  "code": "f10af"
+ },
+ {
+  "id": "st02-scene",
+  "kind": "scene",
+  "en": "scene | clothes shop",
+  "vi": "tranh cảnh | clothes shop",
+  "code": "f10b0"
+ },
+ {
+  "id": "st03-scene",
+  "kind": "scene",
+  "en": "scene | family birthday",
+  "vi": "tranh cảnh | family birthday",
+  "code": "f10b1"
+ },
+ {
+  "id": "st04-scene",
+  "kind": "scene",
+  "en": "scene | alien in the garden",
+  "vi": "tranh cảnh | alien in the garden",
+  "code": "f10b2"
+ },
+ {
+  "id": "st05-scene",
+  "kind": "scene",
+  "en": "scene | park",
+  "vi": "tranh cảnh | park",
+  "code": "f10b3"
+ },
+ {
+  "id": "st06-scene",
+  "kind": "scene",
+  "en": "scene | birthday party food",
+  "vi": "tranh cảnh | birthday party food",
+  "code": "f10b4"
+ },
+ {
+  "id": "st07-scene",
+  "kind": "scene",
+  "en": "scene | farm animals",
+  "vi": "tranh cảnh | farm animals",
+  "code": "f10b5"
+ },
+ {
+  "id": "st08-scene",
+  "kind": "scene",
+  "en": "scene | sports field",
+  "vi": "tranh cảnh | sports field",
+  "code": "f10b6"
+ },
+ {
+  "id": "st09-scene",
+  "kind": "scene",
+  "en": "scene | house rooms",
+  "vi": "tranh cảnh | house rooms",
+  "code": "f10b7"
+ },
+ {
+  "id": "st10-scene",
+  "kind": "scene",
+  "en": "scene | living room furniture",
+  "vi": "tranh cảnh | living room furniture",
+  "code": "f10b8"
+ },
+ {
+  "id": "sheep",
+  "kind": "card",
+  "en": "sheep",
+  "vi": "con cừu",
+  "code": "f10b9"
+ },
+ {
+  "id": "shirt",
+  "kind": "card",
+  "en": "shirt",
+  "vi": "áo sơ mi",
+  "code": "f10ba"
+ },
+ {
+  "id": "shoes",
+  "kind": "card",
+  "en": "shoes",
+  "vi": "giày",
+  "code": "f10bb"
+ },
+ {
+  "id": "short",
+  "kind": "card",
+  "en": "short",
+  "vi": "ngắn",
+  "code": "f10bc"
+ },
+ {
+  "id": "skateboard",
+  "kind": "card",
+  "en": "skateboard",
+  "vi": "ván trượt",
+  "code": "f10bd"
+ },
+ {
+  "id": "skateboarding",
+  "kind": "card",
+  "en": "skateboarding",
+  "vi": "trượt ván",
+  "code": "f10be"
+ },
+ {
+  "id": "skirt",
+  "kind": "card",
+  "en": "skirt",
+  "vi": "chân váy",
+  "code": "f10bf"
+ },
+ {
+  "id": "slide",
+  "kind": "card",
+  "en": "slide",
+  "vi": "cầu trượt",
+  "code": "f10c0"
+ },
+ {
+  "id": "snake",
+  "kind": "card",
+  "en": "snake",
+  "vi": "con rắn",
+  "code": "f10c1"
+ },
+ {
+  "id": "socks",
+  "kind": "card",
+  "en": "socks",
+  "vi": "tất",
+  "code": "f10c2"
+ },
+ {
+  "id": "sofa",
+  "kind": "card",
+  "en": "sofa",
+  "vi": "ghế sofa",
+  "code": "f10c3"
+ },
+ {
+  "id": "spider",
+  "kind": "card",
+  "en": "spider",
+  "vi": "con nhện",
+  "code": "f10c4"
+ },
+ {
+  "id": "sport",
+  "kind": "card",
+  "en": "sport",
+  "vi": "thể thao",
+  "code": "f10c5"
+ },
+ {
+  "id": "sweets",
+  "kind": "card",
+  "en": "sweets",
+  "vi": "kẹo",
+  "code": "f10c6"
+ },
+ {
+  "id": "swimming",
+  "kind": "card",
+  "en": "swimming",
+  "vi": "bơi",
+  "code": "f10c7"
+ },
+ {
+  "id": "t-shirt",
+  "kind": "card",
+  "en": "t shirt",
+  "vi": "áo phông",
+  "code": "f10c8"
+ },
+ {
+  "id": "table-tennis",
+  "kind": "card",
+  "en": "table tennis",
+  "vi": "bóng bàn",
+  "code": "f10c9"
+ },
+ {
+  "id": "table",
+  "kind": "card",
+  "en": "table",
+  "vi": "cái bàn",
+  "code": "f10ca"
+ },
+ {
+  "id": "talking",
+  "kind": "card",
+  "en": "talking",
+  "vi": "nói chuyện",
+  "code": "f10cb"
+ },
+ {
+  "id": "television",
+  "kind": "card",
+  "en": "television",
+  "vi": "ti vi",
+  "code": "f10cc"
+ },
+ {
+  "id": "tennis",
+  "kind": "card",
+  "en": "tennis",
+  "vi": "quần vợt",
+  "code": "f10cd"
+ },
+ {
+  "id": "throwing",
+  "kind": "card",
+  "en": "throwing",
+  "vi": "ném bóng",
+  "code": "f10ce"
+ },
+ {
+  "id": "tiger",
+  "kind": "card",
+  "en": "tiger",
+  "vi": "con hổ",
+  "code": "f10cf"
+ },
+ {
+  "id": "tree",
+  "kind": "card",
+  "en": "tree",
+  "vi": "cái cây",
+  "code": "f10d0"
+ },
+ {
+  "id": "trousers",
+  "kind": "card",
+  "en": "trousers",
+  "vi": "quần dài",
+  "code": "f10d1"
+ },
+ {
+  "id": "ugly",
+  "kind": "card",
+  "en": "ugly",
+  "vi": "xấu xí | quái vật",
+  "code": "f10d2"
+ },
+ {
+  "id": "walking",
+  "kind": "card",
+  "en": "walking",
+  "vi": "đi bộ",
+  "code": "f10d3"
+ },
+ {
+  "id": "wall",
+  "kind": "card",
+  "en": "wall",
+  "vi": "bức tường",
+  "code": "f10d4"
+ },
+ {
+  "id": "watch",
+  "kind": "card",
+  "en": "watch",
+  "vi": "đồng hồ đeo tay",
+  "code": "f10d5"
+ },
+ {
+  "id": "watching",
+  "kind": "card",
+  "en": "watching",
+  "vi": "xem ti vi",
+  "code": "f10d6"
+ },
+ {
+  "id": "water",
+  "kind": "card",
+  "en": "water",
+  "vi": "nước",
+  "code": "f10d7"
+ },
+ {
+  "id": "watermelon",
+  "kind": "card",
+  "en": "watermelon",
+  "vi": "dưa hấu",
+  "code": "f10d8"
+ },
+ {
+  "id": "waving",
+  "kind": "card",
+  "en": "waving",
+  "vi": "vẫy tay | xin chào",
+  "code": "f10d9"
+ },
+ {
+  "id": "window",
+  "kind": "card",
+  "en": "window",
+  "vi": "cửa sổ",
+  "code": "f10da"
+ },
+ {
+  "id": "young",
+  "kind": "card",
+  "en": "young",
+  "vi": "trẻ",
+  "code": "f10db"
+ },
+ {
+  "id": "zebra",
+  "kind": "card",
+  "en": "zebra",
+  "vi": "ngựa vằn",
+  "code": "f10dc"
  }
 ]
