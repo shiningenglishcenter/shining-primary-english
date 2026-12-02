@@ -2,10 +2,34 @@ import type { Exam, Grammar, Review } from "./types.mts";
 
 /** Flyers reviews, grammar topics (D63) and exam practice (D62). */
 export const REVIEWS: Review[] = [
-  { code: "review-1", en: "Review 1", vi: "Ôn tập 1 (chủ đề 1–4)", emoji: "⭐", units: ["creatures", "materials", "cooking", "letters-post"] },
-  { code: "review-2", en: "Review 2", vi: "Ôn tập 2 (chủ đề 5–8)", emoji: "🌟", units: ["places", "school-subjects", "future-jobs", "music-hobbies"] },
-  { code: "review-3", en: "Review 3", vi: "Ôn tập 3 (chủ đề 9–12)", emoji: "✨", units: ["travel", "seasons-months", "our-planet", "space"] },
-  { code: "review-4", en: "Review 4", vi: "Ôn tập 4 (chủ đề 13–14)", emoji: "🏆", units: ["stories", "feelings-health", "creatures", "places"] },
+  {
+    code: "review-1",
+    en: "Review 1",
+    vi: "Ôn tập 1 (chủ đề 1–4)",
+    emoji: "⭐",
+    units: ["creatures", "materials", "cooking", "letters-post"],
+  },
+  {
+    code: "review-2",
+    en: "Review 2",
+    vi: "Ôn tập 2 (chủ đề 5–8)",
+    emoji: "🌟",
+    units: ["places", "school-subjects", "future-jobs", "music-hobbies"],
+  },
+  {
+    code: "review-3",
+    en: "Review 3",
+    vi: "Ôn tập 3 (chủ đề 9–12)",
+    emoji: "✨",
+    units: ["travel", "seasons-months", "our-planet", "space"],
+  },
+  {
+    code: "review-4",
+    en: "Review 4",
+    vi: "Ôn tập 4 (chủ đề 13–14)",
+    emoji: "🏆",
+    units: ["stories", "feelings-health", "creatures", "places"],
+  },
 ];
 
 export const GRAMMAR: Grammar[] = [
@@ -192,12 +216,42 @@ export const EXAMS: Exam[] = [
         vi: "Phần 2: Nghe và viết",
         content: {
           items: [
-            { emoji: "🏕️", say: "Our school camping trip is on Friday the fourteenth of June.", question: "What is the date of the trip?", answers: ["14th June", "the fourteenth of June", "14 June", "fourteenth of June"] },
-            { emoji: "🚌", say: "We're going to leave school by bus at half past seven.", question: "What time will they leave?", answers: ["half past seven", "7.30", "7:30"] },
-            { emoji: "🏞️", say: "The camp is next to Green Lake. That's G-R-E-E-N Lake.", question: "Where is the camp?", answers: ["Green Lake", "next to Green Lake"] },
-            { emoji: "🔦", say: "Don't forget to bring a torch and a warm sweater.", question: "What must they bring with a sweater?", answers: ["a torch", "torch"] },
-            { emoji: "💵", say: "The trip costs eighty thousand dong.", question: "How much does the trip cost?", answers: ["eighty thousand dong", "80,000 dong", "80000 dong", "80,000"] },
-            { emoji: "🧑‍🏫", say: "Your teacher on the trip is Mr Barker. B-A-R-K-E-R.", question: "What is the teacher's name?", answers: ["Mr Barker", "Barker"] },
+            {
+              emoji: "🏕️",
+              say: "Our school camping trip is on Friday the fourteenth of June.",
+              question: "What is the date of the trip?",
+              answers: ["14th June", "the fourteenth of June", "14 June", "fourteenth of June"],
+            },
+            {
+              emoji: "🚌",
+              say: "We're going to leave school by bus at half past seven.",
+              question: "What time will they leave?",
+              answers: ["half past seven", "7.30", "7:30"],
+            },
+            {
+              emoji: "🏞️",
+              say: "The camp is next to Green Lake. That's G-R-E-E-N Lake.",
+              question: "Where is the camp?",
+              answers: ["Green Lake", "next to Green Lake"],
+            },
+            {
+              emoji: "🔦",
+              say: "Don't forget to bring a torch and a warm sweater.",
+              question: "What must they bring with a sweater?",
+              answers: ["a torch", "torch"],
+            },
+            {
+              emoji: "💵",
+              say: "The trip costs eighty thousand dong.",
+              question: "How much does the trip cost?",
+              answers: ["eighty thousand dong", "80,000 dong", "80000 dong", "80,000"],
+            },
+            {
+              emoji: "🧑‍🏫",
+              say: "Your teacher on the trip is Mr Barker. B-A-R-K-E-R.",
+              question: "What is the teacher's name?",
+              answers: ["Mr Barker", "Barker"],
+            },
           ],
         },
       },
@@ -207,12 +261,42 @@ export const EXAMS: Exam[] = [
         vi: "Phần 5: Nghe và tô màu",
         content: {
           items: [
-            { objects: ["🪁", "🚀", "🛸", "🎈"], target: 1, colour: "orange", say: "Can you see the rocket next to the moon? Colour it orange." },
-            { objects: ["🐉", "🦄", "🐢", "🦅"], target: 0, colour: "green", say: "There's a dragon on the hill. Make the dragon green." },
-            { objects: ["👑", "💍", "🎩", "🧢"], target: 0, colour: "yellow", say: "The princess has dropped her crown. Colour it yellow, please." },
-            { objects: ["🎸", "🎹", "🥁", "🎺"], target: 2, colour: "purple", say: "Find the drum on the stage. I'd like you to colour it purple." },
-            { objects: ["🧳", "🎒", "👜", "📦"], target: 0, colour: "brown", say: "The passenger's suitcase is by the door. Colour it brown." },
-            { objects: ["🦋", "🐝", "🐞", "🪲"], target: 3, colour: "blue", say: "Look at the beetle under the leaf. Colour the beetle blue." },
+            {
+              objects: ["🪁", "🚀", "🛸", "🎈"],
+              target: 1,
+              colour: "orange",
+              say: "Can you see the rocket next to the moon? Colour it orange.",
+            },
+            {
+              objects: ["🐉", "🦄", "🐢", "🦅"],
+              target: 0,
+              colour: "green",
+              say: "There's a dragon on the hill. Make the dragon green.",
+            },
+            {
+              objects: ["👑", "💍", "🎩", "🧢"],
+              target: 0,
+              colour: "yellow",
+              say: "The princess has dropped her crown. Colour it yellow, please.",
+            },
+            {
+              objects: ["🎸", "🎹", "🥁", "🎺"],
+              target: 2,
+              colour: "purple",
+              say: "Find the drum on the stage. I'd like you to colour it purple.",
+            },
+            {
+              objects: ["🧳", "🎒", "👜", "📦"],
+              target: 0,
+              colour: "brown",
+              say: "The passenger's suitcase is by the door. Colour it brown.",
+            },
+            {
+              objects: ["🦋", "🐝", "🐞", "🪲"],
+              target: 3,
+              colour: "blue",
+              say: "Look at the beetle under the leaf. Colour the beetle blue.",
+            },
           ],
         },
       },
@@ -236,14 +320,54 @@ export const EXAMS: Exam[] = [
         vi: "Phần 1: Đọc định nghĩa, chọn từ",
         content: {
           items: [
-            { emoji: "🧑‍🚀", sentence: "This person travels into space in a rocket. – an ___", answer: "astronaut", options: ["astronaut", "engineer", "journalist"] },
-            { emoji: "🛂", sentence: "You need this to travel to another country. – a ___", answer: "passport", options: ["passport", "postcard", "parcel"] },
-            { emoji: "🏜️", sentence: "It is very hot and dry here and there is lots of sand. – a ___", answer: "desert", options: ["desert", "forest", "cave"] },
-            { emoji: "📖", sentence: "You use this book to find out what words mean. – a ___", answer: "dictionary", options: ["dictionary", "diary", "magazine"] },
-            { emoji: "🔭", sentence: "You can look at the stars through this. – a ___", answer: "telescope", options: ["telescope", "calculator", "camera"] },
-            { emoji: "🐪", sentence: "This animal can walk for a long time without water. – a ___", answer: "camel", options: ["camel", "swan", "octopus"] },
-            { emoji: "💊", sentence: "You can buy medicine in this place. – a ___", answer: "chemist's", options: ["chemist's", "factory", "theatre"] },
-            { emoji: "🍯", sentence: "Bees make this sweet food. – ___", answer: "honey", options: ["honey", "butter", "pepper"] },
+            {
+              emoji: "🧑‍🚀",
+              sentence: "This person travels into space in a rocket. – an ___",
+              answer: "astronaut",
+              options: ["astronaut", "engineer", "journalist"],
+            },
+            {
+              emoji: "🛂",
+              sentence: "You need this to travel to another country. – a ___",
+              answer: "passport",
+              options: ["passport", "postcard", "parcel"],
+            },
+            {
+              emoji: "🏜️",
+              sentence: "It is very hot and dry here and there is lots of sand. – a ___",
+              answer: "desert",
+              options: ["desert", "forest", "cave"],
+            },
+            {
+              emoji: "📖",
+              sentence: "You use this book to find out what words mean. – a ___",
+              answer: "dictionary",
+              options: ["dictionary", "diary", "magazine"],
+            },
+            {
+              emoji: "🔭",
+              sentence: "You can look at the stars through this. – a ___",
+              answer: "telescope",
+              options: ["telescope", "calculator", "camera"],
+            },
+            {
+              emoji: "🐪",
+              sentence: "This animal can walk for a long time without water. – a ___",
+              answer: "camel",
+              options: ["camel", "swan", "octopus"],
+            },
+            {
+              emoji: "💊",
+              sentence: "You can buy medicine in this place. – a ___",
+              answer: "chemist's",
+              options: ["chemist's", "factory", "theatre"],
+            },
+            {
+              emoji: "🍯",
+              sentence: "Bees make this sweet food. – ___",
+              answer: "honey",
+              options: ["honey", "butter", "pepper"],
+            },
           ],
         },
       },
@@ -257,12 +381,32 @@ export const EXAMS: Exam[] = [
           passage:
             "Last summer, Sarah and her brother Jim stayed with their grandparents in an old house in the countryside. One rainy afternoon, the children were bored, so they decided to explore. In the attic, behind some old suitcases, Jim found a small wooden door. It was locked, but Sarah found a key in an old box. Inside, there was a dusty room full of strange things: a telescope, some maps and a diary. The diary belonged to their great-grandfather, who was a sailor. That evening, Grandpa told them exciting stories about his father's journeys around the world.",
           items: [
-            { type: "mc", question: "Where did the children stay?", answer: "with their grandparents", options: ["with their grandparents", "in a hotel", "at a camp"] },
-            { type: "mc", question: "What was the weather like?", answer: "rainy", options: ["rainy", "sunny", "snowy"] },
+            {
+              type: "mc",
+              question: "Where did the children stay?",
+              answer: "with their grandparents",
+              options: ["with their grandparents", "in a hotel", "at a camp"],
+            },
+            {
+              type: "mc",
+              question: "What was the weather like?",
+              answer: "rainy",
+              options: ["rainy", "sunny", "snowy"],
+            },
             { type: "tf", sentence: "Jim found the door in the attic.", answer: true },
-            { type: "mc", question: "What did Sarah find in a box?", answer: "a key", options: ["a key", "a map", "a diary"] },
+            {
+              type: "mc",
+              question: "What did Sarah find in a box?",
+              answer: "a key",
+              options: ["a key", "a map", "a diary"],
+            },
             { type: "tf", sentence: "The diary belonged to their grandmother.", answer: false },
-            { type: "mc", question: "What was their great-grandfather's job?", answer: "a sailor", options: ["a sailor", "a pilot", "a teacher"] },
+            {
+              type: "mc",
+              question: "What was their great-grandfather's job?",
+              answer: "a sailor",
+              options: ["a sailor", "a pilot", "a teacher"],
+            },
           ],
         },
       },
@@ -272,14 +416,34 @@ export const EXAMS: Exam[] = [
         vi: "Phần 6: Nhìn hình, viết câu trả lời",
         content: {
           items: [
-            { emoji: "🎻", question: "Which instrument is the girl playing?", answers: ["the violin", "violin", "a violin"] },
-            { emoji: "⛺", question: "Where are they going to sleep tonight?", answers: ["in a tent", "in the tent", "tent"] },
-            { emoji: "🌋", question: "What is coming out of the volcano?", answers: ["smoke", "fire", "lava"] },
+            {
+              emoji: "🎻",
+              question: "Which instrument is the girl playing?",
+              answers: ["the violin", "violin", "a violin"],
+            },
+            {
+              emoji: "⛺",
+              question: "Where are they going to sleep tonight?",
+              answers: ["in a tent", "in the tent", "tent"],
+            },
+            {
+              emoji: "🌋",
+              question: "What is coming out of the volcano?",
+              answers: ["smoke", "fire", "lava"],
+            },
             { emoji: "🧊", question: "What is the boy putting in his drink?", answers: ["ice"] },
             { emoji: "🦉", question: "Which bird is awake at night?", answers: ["an owl", "owl", "the owl"] },
-            { emoji: "🚑", question: "How did the man go to hospital?", answers: ["by ambulance", "in an ambulance"] },
+            {
+              emoji: "🚑",
+              question: "How did the man go to hospital?",
+              answers: ["by ambulance", "in an ambulance"],
+            },
             { emoji: "🍂", question: "Which season is it?", answers: ["autumn", "fall"] },
-            { emoji: "📸", question: "What is the woman's job?", answers: ["a photographer", "photographer"] },
+            {
+              emoji: "📸",
+              question: "What is the woman's job?",
+              answers: ["a photographer", "photographer"],
+            },
           ],
         },
       },

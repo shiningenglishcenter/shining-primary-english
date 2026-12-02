@@ -237,14 +237,7 @@ export const UNITS_1: Unit[] = [
     phonics: {
       sound: "/eɪ/",
       letters: "ay (Monday, play)",
-      items: [
-        "play|ploy|plea",
-        "day|dye|dew",
-        "say|sea|so",
-        "today|to do|toddy",
-        "way|why|woe",
-        "May|me|my",
-      ],
+      items: ["play|ploy|plea", "day|dye|dew", "say|sea|so", "today|to do|toddy", "way|why|woe", "May|me|my"],
     },
   },
   {

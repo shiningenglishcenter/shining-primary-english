@@ -37,3 +37,8 @@ books ("Get Ready for Starters", Authentic Exam Papers) or from Global Success.
 - How it is used: `scripts/make-ipa.mts` turns the entries for the app's seeded words into dictionary-style IPA
   in `content/ipa.mts` (154 words; "crayon" and "mango" written by hand). Migration 0031 seeds them into
   `vocabulary.ipa`; teachers can edit them. The full dictionary is not in the repository.
+
+## Picture library (content/pictures)
+- Original pictures made for SHINING with an image model (Google Nano Banana via the Topview API),
+  from prompts in `.claude/skills/textbook-pictures/STYLE.md`. No book pages or characters are copied;
+  the style follows the look of Cambridge YLE exam pictures in general.

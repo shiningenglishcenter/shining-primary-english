@@ -13,7 +13,9 @@ describe("emoji search", () => {
     expect(fold("Con Mèo Đỏ")).toBe("con meo do");
   });
   it("finds by English name, keyword or plural", () => {
-    expect(searchEmoji(rows, "cat")[0]).toMatch(/^1f408|^1f431/);
+    // Library pictures (D68) come first, then the Fluent emoji.
+    expect(searchEmoji(rows, "cat")[0]).toMatch(/^f1[0-9a-f]{3}$|^1f408|^1f431/);
+    expect(searchEmoji(rows, "cat", 50).some((c) => /^1f408|^1f431/.test(c))).toBe(true);
     expect(searchEmoji(rows, "apple")).toContain("1f34e");
     expect(searchEmoji(rows, "apples")).toContain("1f34e");
   });

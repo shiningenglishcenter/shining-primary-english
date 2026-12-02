@@ -250,7 +250,9 @@ export default function GuidePage() {
                 <b>Mẫu câu:</b> câu tiếng Anh kèm nghĩa; học sinh thấy ở đầu trang unit, có giọng đọc.
               </li>
             </ul>
-            <Tip>Chỉ từ có hình mới vào các trò chơi nhìn hình; từ thiếu hình vẫn có trong trò nối nghĩa.</Tip>
+            <Tip>
+              Chỉ từ có hình mới vào các trò chơi nhìn hình; từ thiếu hình vẫn có trong trò nối nghĩa.
+            </Tip>
           </Step>
 
           <Step
@@ -299,14 +301,15 @@ export default function GuidePage() {
             </p>
             <ul>
               <li>
-                Mỗi câu: hình, câu tiếng Anh, đáp án. Ô <b>💡 Gợi ý</b> và <b>📘 Giải thích</b> không bắt buộc.
+                Mỗi câu: hình, câu tiếng Anh, đáp án. Ô <b>💡 Gợi ý</b> và <b>📘 Giải thích</b> không bắt
+                buộc.
               </li>
               <li>
                 Sửa đến đâu <b>tự lưu nháp</b> đến đó; học sinh chưa thấy thay đổi.
               </li>
               <li>
-                Bấm <b>Xuất bản</b> (bài mới) hoặc <b>Cập nhật cho học sinh</b> (bài đang dùng) để học sinh thấy
-                bản mới. <b>Chuyển về nháp</b> để tạm ẩn bài.
+                Bấm <b>Xuất bản</b> (bài mới) hoặc <b>Cập nhật cho học sinh</b> (bài đang dùng) để học sinh
+                thấy bản mới. <b>Chuyển về nháp</b> để tạm ẩn bài.
               </li>
             </ul>
           </Step>
@@ -342,9 +345,7 @@ export default function GuidePage() {
                 Dán link YouTube <b>hoặc</b> tải file mp3/m4a/wav (tối đa 10 MB). Bài nghe theo sách Cambridge
                 đã có sẵn audio gốc.
               </li>
-              <li>
-                Có thể cho câu hỏi mở sau khi học sinh nghe hết, hoặc từ một mốc thời gian.
-              </li>
+              <li>Có thể cho câu hỏi mở sau khi học sinh nghe hết, hoặc từ một mốc thời gian.</li>
             </ul>
           </Step>
 
@@ -452,7 +453,9 @@ export default function GuidePage() {
             </ul>
           </Step>
           <Step n={4} title="Theo bài" shot={<Shot name="r5-activities" alt="Bảng kết quả theo bài" />}>
-            <p>Bài khó nhất (điểm trung bình thấp nhất) ở trên cùng: bao nhiêu em đã làm và điểm trung bình.</p>
+            <p>
+              Bài khó nhất (điểm trung bình thấp nhất) ở trên cùng: bao nhiêu em đã làm và điểm trung bình.
+            </p>
           </Step>
           <Step
             n={5}
@@ -460,8 +463,8 @@ export default function GuidePage() {
             shot={<Shot name="r4-hard" alt="Danh sách từ và câu cả lớp hay sai" />}
           >
             <p>
-              Xếp theo số học sinh làm sai. “Sai” là chưa đúng ngay lần đầu; “hết lượt” là phải xem đáp án. Dùng
-              danh sách này để chọn từ/câu cần dạy lại.
+              Xếp theo số học sinh làm sai. “Sai” là chưa đúng ngay lần đầu; “hết lượt” là phải xem đáp án.
+              Dùng danh sách này để chọn từ/câu cần dạy lại.
             </p>
           </Step>
           <Step

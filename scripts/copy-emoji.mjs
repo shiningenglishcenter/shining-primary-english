@@ -16,8 +16,9 @@ if (!existsSync(from)) {
 }
 const files = readdirSync(from).filter((f) => f.endsWith(".webp"));
 mkdirSync(to, { recursive: true });
-// Composed pictures (f000x.webp, make-pictures.mjs) live here too: don't count them.
-if (readdirSync(to).filter((f) => f.endsWith(".webp") && !f.startsWith("f000")).length !== files.length) {
+// Composed pictures (f000x.webp, make-pictures.mjs) and the picture library
+// (f1xxx.webp, content/pictures) live here too: don't count them.
+if (readdirSync(to).filter((f) => f.endsWith(".webp") && !f.startsWith("f")).length !== files.length) {
   cpSync(from, to, { recursive: true });
 }
 console.warn(`copy-emoji: ${files.length} images in public/emoji`);
@@ -49,5 +50,12 @@ for (const e of read("en").sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9))) 
 }
 // SHINING pictures composed from Fluent emoji (C1), listed first in the picker.
 rows.unshift(...(await makePictures(to)));
+// Picture library (D68): textbook-style pictures in content/pictures, first of all.
+const lib = join(root, "content", "pictures");
+if (existsSync(join(lib, "index.json"))) {
+  const pics = JSON.parse(readFileSync(join(lib, "index.json"), "utf8"));
+  for (const p of pics) cpSync(join(lib, `${p.code}.webp`), join(to, `${p.code}.webp`));
+  rows.unshift(...pics.map((p) => [p.code, p.en, p.vi]));
+}
 writeFileSync(join(to, "index.json"), JSON.stringify(rows));
 console.warn(`copy-emoji: ${rows.length} emoji in the picker index`);

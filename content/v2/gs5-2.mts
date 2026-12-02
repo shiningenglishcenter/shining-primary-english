@@ -805,10 +805,34 @@ export const UNITS_2: Unit[] = [
 ];
 
 export const REVIEWS: Review[] = [
-  { code: "review-1", en: "Review 1", vi: "Ôn tập 1 (Unit 1–5)", emoji: "⭐", units: ["unit-01", "unit-02", "unit-03", "unit-04", "unit-05"] },
-  { code: "review-2", en: "Review 2", vi: "Ôn tập 2 (Unit 6–10)", emoji: "🌟", units: ["unit-06", "unit-07", "unit-08", "unit-09", "unit-10"] },
-  { code: "review-3", en: "Review 3", vi: "Ôn tập 3 (Unit 11–15)", emoji: "✨", units: ["unit-11", "unit-12", "unit-13", "unit-14", "unit-15"] },
-  { code: "review-4", en: "Review 4", vi: "Ôn tập 4 (Unit 16–20)", emoji: "🏆", units: ["unit-16", "unit-17", "unit-18", "unit-19", "unit-20"] },
+  {
+    code: "review-1",
+    en: "Review 1",
+    vi: "Ôn tập 1 (Unit 1–5)",
+    emoji: "⭐",
+    units: ["unit-01", "unit-02", "unit-03", "unit-04", "unit-05"],
+  },
+  {
+    code: "review-2",
+    en: "Review 2",
+    vi: "Ôn tập 2 (Unit 6–10)",
+    emoji: "🌟",
+    units: ["unit-06", "unit-07", "unit-08", "unit-09", "unit-10"],
+  },
+  {
+    code: "review-3",
+    en: "Review 3",
+    vi: "Ôn tập 3 (Unit 11–15)",
+    emoji: "✨",
+    units: ["unit-11", "unit-12", "unit-13", "unit-14", "unit-15"],
+  },
+  {
+    code: "review-4",
+    en: "Review 4",
+    vi: "Ôn tập 4 (Unit 16–20)",
+    emoji: "🏆",
+    units: ["unit-16", "unit-17", "unit-18", "unit-19", "unit-20"],
+  },
 ];
 
 export const GRAMMAR: Grammar[] = [

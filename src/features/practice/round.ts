@@ -13,6 +13,7 @@ import {
   type Media,
   type PracticeKind,
   type QuizItem,
+  type Scene,
   type VocabWord,
 } from "@/features/practice/model";
 
@@ -73,7 +74,7 @@ export type Question = QuestionBody & { ctx?: number; hint?: string; explain?: s
 /** Server-side context: an audio file is still a storage path here. */
 export type RoundContext =
   | { type: "listening"; media: Media; gate: boolean }
-  | { type: "reading"; emoji: string | null; title: string | null; passage: string };
+  | { type: "reading"; emoji: string | null; title: string | null; passage: string; scene: Scene | null };
 
 /** What the player receives: files resolved to short-lived URLs. */
 export type PlayerContext =
@@ -84,7 +85,7 @@ export type PlayerContext =
       /** Questions wait until the pupil has watched/listened (D50). */
       gate: boolean;
     }
-  | { type: "reading"; emoji: string | null; title: string | null; passage: string };
+  | { type: "reading"; emoji: string | null; title: string | null; passage: string; scene: Scene | null };
 
 export type Round = { questions: Question[]; maxScore: number; contexts: RoundContext[] };
 
@@ -166,12 +167,19 @@ export function buildRound(
       emoji?: string | null;
       title?: string;
       passage?: string;
+      scene?: Scene;
       items: QuizItem[];
     };
     const context: RoundContext =
       kind === "listening"
         ? { type: "listening", media: data.media!, gate: data.gate === true }
-        : { type: "reading", emoji: data.emoji ?? null, title: data.title || null, passage: data.passage! };
+        : {
+            type: "reading",
+            emoji: data.emoji ?? null,
+            title: data.title || null,
+            passage: data.passage ?? "",
+            scene: data.scene ?? null,
+          };
     // Questions follow the recording / passage, so keep the teacher's order.
     const questions: Question[] = data.items.map((item) => ({
       ...quizQuestion(item, rand),

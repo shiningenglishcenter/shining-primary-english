@@ -30,14 +30,17 @@ for (const [file, mod, dir] of jobs) {
   const { sql, problems } = buildPack(file, pack);
   all.push(...problems);
   const n = pack.units.reduce((a, u) => a + u.words.length, 0);
-  process.stdout.write(`${pack.level}: ${pack.units.length} units + ${pack.reviews.length} reviews, ${n} words → ${file}\n`);
+  process.stdout.write(
+    `${pack.level}: ${pack.units.length} units + ${pack.reviews.length} reviews, ${n} words → ${file}\n`,
+  );
   if (pack.book && usedTracks.size) {
     process.stdout.write(`  tracks: ${[...usedTracks].sort((a, b) => a - b).join(" ")}\n`);
   }
   if (!checkOnly) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, file), sql);
-    if (pack.book) writeFileSync(join(dir, file.replace(/\.sql$/, ".tracks.json")), JSON.stringify([...usedTracks]));
+    if (pack.book)
+      writeFileSync(join(dir, file.replace(/\.sql$/, ".tracks.json")), JSON.stringify([...usedTracks]));
     written++;
   }
 }

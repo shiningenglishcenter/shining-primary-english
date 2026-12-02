@@ -17,6 +17,7 @@ import { recordPractice, type QuestionResult } from "@/features/practice/actions
 
 export type RoundResult = { score: number; maxScore: number; seconds: number; details: QuestionResult[] };
 import { Pic, PointPic, pointOf, Stars, Sunny } from "@/features/practice/components/kid-ui";
+import { emojiSrc } from "@/features/practice/emoji";
 import {
   COLOURS,
   DEFAULT_SETTINGS,
@@ -25,6 +26,7 @@ import {
   type Colour,
   type PlaySettings,
   type PracticeKind,
+  type Scene,
 } from "@/features/practice/model";
 import {
   letterTiles,
@@ -2183,18 +2185,47 @@ function ContextPanel({
             <p className="text-sm font-bold text-k-soft">{t.mediaMissing}</p>
           )
         ) : (
-          <div className="flex items-start gap-2">
-            <p
-              className="max-h-56 flex-1 overflow-y-auto text-[19px] leading-relaxed font-bold whitespace-pre-line"
-              data-testid="passage"
-            >
-              {ctx.passage}
-            </p>
-            <SpeakButton onClick={() => sound.speak(ctx.passage)} label={t.readAloud} />
+          <div className="flex flex-col gap-2">
+            {ctx.scene ? <ScenePicture scene={ctx.scene} /> : null}
+            {ctx.passage ? (
+              <div className="flex items-start gap-2">
+                <p
+                  className="max-h-56 flex-1 overflow-y-auto text-[19px] leading-relaxed font-bold whitespace-pre-line"
+                  data-testid="passage"
+                >
+                  {ctx.passage}
+                </p>
+                <SpeakButton onClick={() => sound.speak(ctx.passage)} label={t.readAloud} />
+              </div>
+            ) : null}
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+/** A scene picture with the characters' names on it (D68); names are text, not part of the image. */
+export function ScenePicture({ scene }: { scene: Scene }) {
+  const src = emojiSrc(scene.picture);
+  return (
+    <div className="relative mx-auto w-full max-w-xl" data-testid="scene">
+      {src ? (
+        // A static picture from the library, sized by its container.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" draggable={false} className="block h-auto w-full rounded-2xl select-none" />
+      ) : null}
+      {scene.labels.map((l, i) => (
+        <span
+          key={`${l.name}-${i}`}
+          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-k-primary bg-k-surface px-2.5 py-0.5 text-sm font-black whitespace-nowrap text-k-ink shadow-[0_2px_0_var(--k-line)] sm:text-base"
+          style={{ left: `${l.x}%`, top: `${l.y}%` }}
+          data-testid="scene-label"
+        >
+          {l.name}
+        </span>
+      ))}
+    </div>
   );
 }
 
