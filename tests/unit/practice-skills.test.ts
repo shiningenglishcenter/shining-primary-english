@@ -129,8 +129,10 @@ describe("listening and reading", () => {
     // Without a picture, the passage is still required.
     expect(contentSchemaFor("reading").safeParse({ items: quiz }).success).toBe(false);
     expect(
-      contentSchemaFor("reading").safeParse({ scene: { ...scene, labels: [{ name: "", x: 1, y: 1 }] }, items: quiz })
-        .success,
+      contentSchemaFor("reading").safeParse({
+        scene: { ...scene, labels: [{ name: "", x: 1, y: 1 }] },
+        items: quiz,
+      }).success,
     ).toBe(false);
   });
 });

@@ -43,7 +43,9 @@ const flag = (n: string) => process.argv.indexOf(`--${n}`);
 const maxCredits = flag("max-credits") > 0 ? Number(process.argv[flag("max-credits") + 1]) : 5;
 const dry = flag("dry") > 0;
 if (!jobsFile || !out || !UID) {
-  console.error("usage: TOPVIEW_UID=… node scripts/gen-pictures.mts <jobs.json> <out dir> [--max-credits N] [--dry]");
+  console.error(
+    "usage: TOPVIEW_UID=… node scripts/gen-pictures.mts <jobs.json> <out dir> [--max-credits N] [--dry]",
+  );
   process.exit(1);
 }
 mkdirSync(out, { recursive: true });
@@ -63,9 +65,15 @@ async function api(method: string, path: string, body?: unknown) {
 const jobs = (JSON.parse(readFileSync(jobsFile, "utf8")) as Job[]).map((j) => {
   const t = TYPES[j.type];
   const prompt = STYLE + t.frame(j.subject);
-  const hash = createHash("sha256").update(MODEL + t.aspectRatio + prompt).digest("hex").slice(0, 16);
+  const hash = createHash("sha256")
+    .update(MODEL + t.aspectRatio + prompt)
+    .digest("hex")
+    .slice(0, 16);
   const meta = join(out, `${j.id}.json`);
-  const done = existsSync(join(out, `${j.id}.png`)) && existsSync(meta) && JSON.parse(readFileSync(meta, "utf8")).hash === hash;
+  const done =
+    existsSync(join(out, `${j.id}.png`)) &&
+    existsSync(meta) &&
+    JSON.parse(readFileSync(meta, "utf8")).hash === hash;
   return { ...j, prompt, hash, aspectRatio: t.aspectRatio, done };
 });
 const todo = jobs.filter((j) => !j.done);
@@ -76,7 +84,9 @@ const est = await api("POST", "/v1/agent/topview/generation/credit/estimate", {
   generateCount: 1,
 });
 const cost = todo.length * est.estimatedPayableCredits;
-console.warn(`${todo.length} to make (${jobs.length - todo.length} cached), ~${cost} credits (max ${maxCredits})`);
+console.warn(
+  `${todo.length} to make (${jobs.length - todo.length} cached), ~${cost} credits (max ${maxCredits})`,
+);
 if (dry || !todo.length) process.exit(0);
 if (cost > maxCredits) {
   console.error("over --max-credits; nothing generated");

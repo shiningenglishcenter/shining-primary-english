@@ -169,8 +169,8 @@ export function ContentFields({
             data-testid="passage-input"
           />
           <p className="text-xs text-ink-soft">
-            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi. Bài có tranh
-            thì có thể để trống đoạn văn (dạng “Look and read. Yes or no?”).
+            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi. Bài có tranh thì
+            có thể để trống đoạn văn (dạng “Look and read. Yes or no?”).
           </p>
         </fieldset>
         <SceneFields
@@ -255,7 +255,13 @@ function serializeScene(scene: SceneDraft | null | undefined): { scene?: Scene }
  * The picture the questions are about (D68): pick a scene, type the names,
  * then tap the picture to place the selected name.
  */
-function SceneFields({ scene, onChange }: { scene: SceneDraft | null; onChange: (s: SceneDraft | null) => void }) {
+function SceneFields({
+  scene,
+  onChange,
+}: {
+  scene: SceneDraft | null;
+  onChange: (s: SceneDraft | null) => void;
+}) {
   const [active, setActive] = useState(0);
   const labels = scene?.labels ?? [];
   const picture = scene?.picture ? (toCode(scene.picture) ?? scene.picture) : null;
@@ -294,7 +300,9 @@ function SceneFields({ scene, onChange }: { scene: SceneDraft | null; onChange: 
                 />
                 <Input
                   value={l.name}
-                  onChange={(e) => set({ labels: labels.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })}
+                  onChange={(e) =>
+                    set({ labels: labels.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })
+                  }
                   onFocus={() => setActive(i)}
                   placeholder="Tên, ví dụ: Eva"
                   aria-label={`Tên ${i + 1}`}
@@ -327,7 +335,9 @@ function SceneFields({ scene, onChange }: { scene: SceneDraft | null; onChange: 
               </Button>
             ) : null}
           </div>
-          <p className="text-xs text-ink-soft">Chọn một tên rồi bấm lên tranh, chỗ đặt tên (phía trên đầu nhân vật).</p>
+          <p className="text-xs text-ink-soft">
+            Chọn một tên rồi bấm lên tranh, chỗ đặt tên (phía trên đầu nhân vật).
+          </p>
           <div onClick={place} className="cursor-crosshair" data-testid="scene-place">
             <ScenePicture scene={{ picture, labels: labels.filter((l) => l.name.trim()) }} />
           </div>

@@ -24,9 +24,17 @@ const opt = (name: string) => {
 };
 
 type EmojiInfo = { label: string; vi: string; group: number };
-const en = require("emojibase-data/en/data.json") as { emoji: string; label: string; group?: number; hexcode: string }[];
+const en = require("emojibase-data/en/data.json") as {
+  emoji: string;
+  label: string;
+  group?: number;
+  hexcode: string;
+}[];
 const vi = new Map(
-  (require("emojibase-data/vi/data.json") as { hexcode: string; label: string }[]).map((e) => [e.hexcode, e.label]),
+  (require("emojibase-data/vi/data.json") as { hexcode: string; label: string }[]).map((e) => [
+    e.hexcode,
+    e.label,
+  ]),
 );
 const info = new Map<string, EmojiInfo>();
 for (const e of en) {
@@ -59,7 +67,8 @@ async function loadUnits(): Promise<[pack: string, units: Unit[]][]> {
     if (opt("level") && opt("level") !== stem) continue;
     try {
       const m = await import(new URL(mod, new URL("./content-v2-lib.mts", import.meta.url)).href);
-      const pack = m.default ?? m.PACK ?? Object.values(m).find((v) => typeof v === "object" && v && "units" in v);
+      const pack =
+        m.default ?? m.PACK ?? Object.values(m).find((v) => typeof v === "object" && v && "units" in v);
       if (pack?.units) out.push([stem, pack.units as Unit[]]);
     } catch {
       // content/private is missing outside the owner's machine.
