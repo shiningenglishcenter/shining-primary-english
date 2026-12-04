@@ -20,7 +20,9 @@ const [book, list, folder, pattern] = process.argv.slice(2);
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!book || !list || !folder || !pattern || !url || !key) {
-  console.error("Usage: see the comment at the top. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.");
+  console.error(
+    "Usage: see the comment at the top. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+  );
   process.exit(1);
 }
 const supabase = createClient(url, key, { auth: { persistSession: false } });
@@ -46,4 +48,6 @@ for (const n of tracks.sort((a, b) => a - b)) {
   if (error) skipped++;
   else uploaded++;
 }
-process.stdout.write(`${book}: ${uploaded} uploaded, ${skipped} already there${missing.length ? `, missing files: ${missing.join(" ")}` : ""}.\n`);
+process.stdout.write(
+  `${book}: ${uploaded} uploaded, ${skipped} already there${missing.length ? `, missing files: ${missing.join(" ")}` : ""}.\n`,
+);

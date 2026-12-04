@@ -14,7 +14,9 @@ export function emojiToCode(emoji: string): string {
 }
 
 export function codeToEmoji(code: string): string {
-  return String.fromCodePoint(...code.split("-").map((h) => parseInt(h, 16)));
+  const points = code.split("-").map((h) => parseInt(h, 16));
+  // A code outside Unicode would throw and break the page: show nothing instead.
+  return points.every((p) => p >= 0 && p <= 0x10ffff) ? String.fromCodePoint(...points) : "";
 }
 
 export function emojiSrc(code: string | null | undefined): string | null {

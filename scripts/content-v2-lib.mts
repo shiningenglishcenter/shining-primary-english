@@ -18,7 +18,6 @@ import type { Exam, Grammar, Pack, Unit } from "../content/v2/types.mts";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const assets = join(root, "node_modules", "@lobehub", "fluent-emoji-3d", "assets");
 
-
 let problems: string[] = [];
 const fail = (where: string, msg: string) => problems.push(`${where}: ${msg}`);
 
@@ -43,13 +42,26 @@ type Act = { kind: string; en: string; vi: string; content: unknown; settings?: 
 
 const MIN = 8;
 /** vocabulary.part_of_speech check constraint (migration 0004). */
-const POS = ["noun", "verb", "adjective", "adverb", "preposition", "pronoun", "determiner", "conjunction", "interjection", "phrase", "number"];
+const POS = [
+  "noun",
+  "verb",
+  "adjective",
+  "adverb",
+  "preposition",
+  "pronoun",
+  "determiner",
+  "conjunction",
+  "interjection",
+  "phrase",
+  "number",
+];
 
 function words(u: Unit) {
   return u.words.map((line) => {
     const [word = "", vi = "", emoji = "", pos = ""] = split(line);
     if (!word || !vi) fail(`${u.code}/words`, `"${line}" needs word|nghĩa`);
-    if (pos && !POS.includes(pos)) fail(`${u.code}/words`, `"${line}": part of speech must be one of ${POS.join(", ")}`);
+    if (pos && !POS.includes(pos))
+      fail(`${u.code}/words`, `"${line}": part of speech must be one of ${POS.join(", ")}`);
     return { word, vi, emoji: code(emoji, `${u.code}/${word}`), pos: pos || null };
   });
 }
@@ -145,7 +157,13 @@ function unitActivities(pack: Pack, u: Unit): Act[] {
   const re = rearrange(sent, u.code);
   const read = reading(u);
   const acts: Act[] = [
-    { kind: "flashcards", en: "Flashcards", vi: "Thẻ từ: nhìn, nghe, nhớ", content: {}, settings: { ipa: true } },
+    {
+      kind: "flashcards",
+      en: "Flashcards",
+      vi: "Thẻ từ: nhìn, nghe, nhớ",
+      content: {},
+      settings: { ipa: true },
+    },
     { kind: "look_choose", en: "Look and choose", vi: "Nhìn hình chọn từ", content: {} },
     { kind: "listen_choose", en: "Listen and choose", vi: "Nghe và chọn hình", content: {} },
     { kind: "match", en: "Match", vi: "Nối từ với hình", content: {} },
@@ -223,12 +241,23 @@ function reviewActivities(pack: Pack, units: Unit[], codes: string[], where: str
     },
     { kind: "true_false", en: "Yes or no?", vi: "Đúng hay sai?", content: { items: tf } },
     { kind: "fill_blank", en: "Complete the sentence", vi: "Chọn từ điền vào câu", content: { items: fill } },
-    { kind: "rearrange", en: "Make a sentence", vi: "Sắp xếp thành câu", content: { items: rearrange(sent, where) } },
+    {
+      kind: "rearrange",
+      en: "Make a sentence",
+      vi: "Sắp xếp thành câu",
+      content: { items: rearrange(sent, where) },
+    },
     {
       kind: "translate",
       en: "What does it mean?",
       vi: "Chọn nghĩa của câu",
-      content: { direction: "vi_en", items: translate(sent.map((s) => ({ en: s.vi, vi: s.en })), where) },
+      content: {
+        direction: "vi_en",
+        items: translate(
+          sent.map((s) => ({ en: s.vi, vi: s.en })),
+          where,
+        ),
+      },
     },
     {
       kind: "mixed",
@@ -266,7 +295,13 @@ function grammarActivities(g: Grammar): Act[] {
       kind: "translate",
       en: "Say it in English",
       vi: "Chọn câu tiếng Anh đúng",
-      content: { direction: "vi_en", items: translate(sent.map((x) => ({ en: x.vi, vi: x.en })), g.code) },
+      content: {
+        direction: "vi_en",
+        items: translate(
+          sent.map((x) => ({ en: x.vi, vi: x.en })),
+          g.code,
+        ),
+      },
     },
     {
       kind: "mixed",
@@ -428,7 +463,9 @@ begin
       current = r.code;
       out.push(`  -- ${r.en}`);
       out.push(topic(r.code, r.en, r.vi, r.emoji, sort, []));
-      reviewActivities(pack, pack.units, r.units, r.code).forEach((a, i) => out.push(activity(a, (i + 1) * 10)));
+      reviewActivities(pack, pack.units, r.units, r.code).forEach((a, i) =>
+        out.push(activity(a, (i + 1) * 10)),
+      );
     }
   }
   for (const x of pack.phonicsFor ?? []) {
@@ -472,7 +509,6 @@ ${activity(act, 900).replace(/^/gm, "  ")}
   out.push("end $$;\n");
   return { sql: out.join("\n"), acts, problems };
 }
-
 
 /** [migration file, pack module] — the order migrations run in. */
 export const PACKS: [file: string, module: string][] = [

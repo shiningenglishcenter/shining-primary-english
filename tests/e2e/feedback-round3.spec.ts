@@ -69,7 +69,7 @@ test.describe("teacher feedback round 3", () => {
 
     await addActivity("Thẻ từ");
     await activityTab(teacher, "Cài đặt");
-    // D68: new flashcards start with the IPA on
+    // D69: new flashcards start with the IPA on
     await expect(af().getByTestId("ipa-toggle").locator("input")).toBeChecked();
     await publish();
 

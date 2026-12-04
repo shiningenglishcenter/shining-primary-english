@@ -6,7 +6,8 @@ import { GuideHeader } from "@/features/guide/header";
 
 export const metadata: Metadata = {
   title: "Giáo trình",
-  description: "Sơ đồ giáo trình SHINING English Application: chương trình, cấp độ, sách và cấu trúc mỗi unit.",
+  description:
+    "Sơ đồ giáo trình SHINING English Application: chương trình, cấp độ, sách và cấu trúc mỗi unit.",
 };
 
 /** Public curriculum map (D37): one picture, made from the level packs' counts. */

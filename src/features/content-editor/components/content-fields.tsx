@@ -23,10 +23,12 @@ import {
   type Colour,
   type Media,
   type PracticeKind,
+  type Scene,
 } from "@/features/practice/model";
 import { createClient } from "@/lib/supabase/browser";
 import { toYesNoQuestion } from "@/features/practice/round";
 import { EmojiPickerButton } from "@/features/content-editor/components/emoji-picker";
+import { ScenePicture } from "@/features/practice/components/player";
 
 /**
  * Per-kind content editors for one practice activity. Each edits a plain
@@ -167,13 +169,18 @@ export function ContentFields({
             data-testid="passage-input"
           />
           <p className="text-xs text-ink-soft">
-            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi.
+            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi. Bài có tranh thì
+            có thể để trống đoạn văn (dạng “Look and read. Yes or no?”).
           </p>
         </fieldset>
+        <SceneFields
+          scene={(content.scene as SceneDraft | undefined) ?? null}
+          onChange={(scene) => onChange({ ...content, scene })}
+        />
         <QuizItems
           items={(content.items as QuizDraft[] | undefined) ?? []}
           onChange={(items) => onChange({ ...content, items })}
-          help="Câu hỏi về đoạn văn: Đúng/Sai hoặc chọn 1 đáp án."
+          help="Câu hỏi về đoạn văn hoặc tranh: Đúng/Sai hoặc chọn 1 đáp án."
         />
       </div>
     );
@@ -219,6 +226,7 @@ export function serializeContent(kind: PracticeKind, content: Content): Content 
       emoji: toCode(String(content.emoji ?? "")) ?? (content.emoji as string | null | undefined) ?? null,
       ...(title ? { title } : {}),
       passage: String(content.passage ?? "").trim(),
+      ...serializeScene(content.scene as SceneDraft | null | undefined),
       items,
     };
   }
@@ -228,6 +236,115 @@ export function serializeContent(kind: PracticeKind, content: Content): Content 
       content: serializeContent(s.kind, s.content),
     })),
   };
+}
+
+// ----------------------------------------------------------------- scene ---
+
+type SceneDraft = { picture: string | null; labels: { name: string; x: number; y: number }[] };
+
+function serializeScene(scene: SceneDraft | null | undefined): { scene?: Scene } {
+  const picture = scene?.picture ? (toCode(scene.picture) ?? scene.picture) : null;
+  if (!picture) return {};
+  const labels = scene!.labels
+    .map((l) => ({ name: l.name.trim(), x: Math.round(l.x * 10) / 10, y: Math.round(l.y * 10) / 10 }))
+    .filter((l) => l.name);
+  return { scene: { picture, labels } };
+}
+
+/**
+ * The picture the questions are about (D68): pick a scene, type the names,
+ * then tap the picture to place the selected name.
+ */
+function SceneFields({
+  scene,
+  onChange,
+}: {
+  scene: SceneDraft | null;
+  onChange: (s: SceneDraft | null) => void;
+}) {
+  const [active, setActive] = useState(0);
+  const labels = scene?.labels ?? [];
+  const picture = scene?.picture ? (toCode(scene.picture) ?? scene.picture) : null;
+  const set = (next: Partial<SceneDraft>) => onChange({ picture: scene?.picture ?? null, labels, ...next });
+  const place = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!labels[active]) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+    set({ labels: labels.map((l, i) => (i === active ? { ...l, x, y } : l)) });
+  };
+  return (
+    <fieldset className={box} data-testid="scene-editor">
+      <legend className="px-1 text-sm font-semibold">Tranh (không bắt buộc)</legend>
+      <div className="flex flex-wrap items-center gap-2">
+        <ItemEmoji value={scene?.picture ?? null} onChange={(code) => set({ picture: code })} />
+        <span className="text-xs text-ink-soft">Chọn một tranh cảnh trong thư viện hình.</span>
+        {scene?.picture ? (
+          <Button type="button" variant="ghost" size="sm" onClick={() => onChange(null)}>
+            Bỏ tranh
+          </Button>
+        ) : null}
+      </div>
+      {picture ? (
+        <>
+          <div className="flex flex-col gap-2">
+            {labels.map((l, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="scene-label"
+                  checked={active === i}
+                  onChange={() => setActive(i)}
+                  aria-label={`Chọn tên ${i + 1} để đặt lên tranh`}
+                  className="size-4 accent-ink"
+                />
+                <Input
+                  value={l.name}
+                  onChange={(e) =>
+                    set({ labels: labels.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })
+                  }
+                  onFocus={() => setActive(i)}
+                  placeholder="Tên, ví dụ: Eva"
+                  aria-label={`Tên ${i + 1}`}
+                  maxLength={20}
+                  className="h-9 max-w-48"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => set({ labels: labels.filter((_, j) => j !== i) })}
+                  aria-label={`Xoá tên ${i + 1}`}
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                </Button>
+              </div>
+            ))}
+            {labels.length < 8 ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="self-start"
+                onClick={() => {
+                  set({ labels: [...labels, { name: "", x: 50, y: 10 }] });
+                  setActive(labels.length);
+                }}
+              >
+                <Plus className="size-4" aria-hidden="true" /> Thêm tên
+              </Button>
+            ) : null}
+          </div>
+          <p className="text-xs text-ink-soft">
+            Chọn một tên rồi bấm lên tranh, chỗ đặt tên (phía trên đầu nhân vật).
+          </p>
+          <div onClick={place} className="cursor-crosshair" data-testid="scene-place">
+            <ScenePicture scene={{ picture, labels: labels.filter((l) => l.name.trim()) }} />
+          </div>
+        </>
+      ) : null}
+    </fieldset>
+  );
 }
 
 // ----------------------------------------------------------- word picker ---

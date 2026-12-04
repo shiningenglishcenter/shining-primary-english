@@ -1,6 +1,6 @@
 /**
  * British IPA from Britfone (MIT, https://github.com/JoseLlarena/Britfone),
- * written dictionary style for children's cards (ARCHITECTURE D53, D68):
+ * written dictionary style for children's cards (ARCHITECTURE D53, D69):
  * stress before the syllable, none on one-syllable words, "r" and "e"
  * instead of "ɹ" and "ɛ". A phrase is the IPA of its words.
  */
@@ -167,4 +167,3 @@ export function ipaOf(dict: Map<string, string[]>, word: string): string | null 
   if (each.some((x) => !x)) return null;
   return each.map((x) => dictionaryStyle(x!)).join(" ");
 }
-

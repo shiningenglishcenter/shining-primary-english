@@ -14,7 +14,7 @@ const dict = new Map<string, string[]>([
   ["guitar", "g ɪ t ˈɑː".split(" ")],
 ]);
 
-describe("British IPA for flashcards (D53, D68)", () => {
+describe("British IPA for flashcards (D53, D69)", () => {
   it("writes dictionary style: stress before the syllable, none on one syllable", () => {
     expect(dictionaryStyle(dict.get("tiger")!)).toBe("ˈtaɪgə");
     expect(dictionaryStyle(dict.get("bear")!)).toBe("beə");

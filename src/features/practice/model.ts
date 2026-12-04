@@ -250,7 +250,7 @@ export const settingsSchema = z.object({
   writeHint: z.enum(WRITE_HINTS).default("slots"),
   /** Yes/No pictures (D48): "Yes"/"No", or a question with full answers ("Yes, it is."). */
   yesNo: z.enum(["short", "full"]).default("short"),
-  /** Flashcards: show the British IPA under the word (D53; on for new flashcards since D68). */
+  /** Flashcards: show the British IPA under the word (D53; on for new flashcards since D69). */
   ipa: z.boolean().default(false),
 });
 export type PlaySettings = z.infer<typeof settingsSchema>;
@@ -262,7 +262,7 @@ export const DEFAULT_SETTINGS: PlaySettings = {
   writeHint: "slots",
   yesNo: "short",
 };
-/** Settings a new activity starts with (D68: flashcards show the IPA). */
+/** Settings a new activity starts with (D69: flashcards show the IPA). */
 export function defaultSettingsFor(kind: PracticeKind): Partial<PlaySettings> {
   return kind === "flashcards" ? { ipa: true } : {};
 }
@@ -382,12 +382,35 @@ export const listeningContentSchema = z.object({
   gate: z.boolean().optional(),
   items: quizItems,
 });
-export const readingContentSchema = z.object({
-  emoji,
-  title: z.string().trim().max(80).optional(),
-  passage: z.string().trim().min(20, "Đoạn văn quá ngắn").max(1500),
-  items: quizItems,
+/**
+ * A picture the questions are about (teacher feedback 3, D68): a scene from the
+ * picture library with the characters' names placed on it (x, y in % of the
+ * picture, the label's centre). Names are drawn by the app, never in the picture.
+ */
+export const sceneLabelSchema = z.object({
+  name: z.string().trim().min(1, "Nhập tên").max(20),
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
 });
+export const sceneSchema = z.object({
+  picture: z.string().regex(EMOJI_CODE_PATTERN, "Chọn tranh"),
+  labels: z.array(sceneLabelSchema).max(8),
+});
+export type Scene = z.infer<typeof sceneSchema>;
+
+export const readingContentSchema = z
+  .object({
+    emoji,
+    title: z.string().trim().max(80).optional(),
+    /** With a scene the passage may be empty ("Look and read. Write yes or no."). */
+    passage: z.string().trim().max(1500).default(""),
+    scene: sceneSchema.optional(),
+    items: quizItems,
+  })
+  .refine((c) => c.scene !== undefined || c.passage.length >= 20, {
+    message: "Đoạn văn quá ngắn",
+    path: ["passage"],
+  });
 
 /** Reads a YouTube video id (and start time) from a pasted link or a bare id. */
 export function parseYouTube(input: string): { videoId: string; start?: number } | null {

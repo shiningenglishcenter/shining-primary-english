@@ -1,4 +1,4 @@
--- IPA on flashcards by default (0045, D68)
+-- IPA on flashcards by default (0045, D69)
 begin;
 
 select tests.ok((public.health_check() ->> 'schema_version')::int >= 45, 'schema version 45 or later');

@@ -475,14 +475,7 @@ export const UNITS_1: Unit[] = [
     phonics: {
       sound: "/ks/",
       letters: "x (fox, box)",
-      items: [
-        "fox|dog|cat",
-        "box|bag|bed",
-        "ox|egg|hen",
-        "six|ten|two",
-        "taxi|tree|tea",
-        "mix|milk|map",
-      ],
+      items: ["fox|dog|cat", "box|bag|bed", "ox|egg|hen", "six|ten|two", "taxi|tree|tea", "mix|milk|map"],
     },
   },
   {

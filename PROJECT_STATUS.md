@@ -193,7 +193,7 @@ the book" per unit). Guide: new public page `/huong-dan/giao-trinh` (curriculum 
 sinh", settings, voice panel, share) and results (5 views incl. "Từ/câu cả lớp hay sai"), with new screenshots.
 
 ### Phase 1.13 — IPA on every flashcard (2026-12-04, same branch)
-D68. Migration 0045 turns the IPA on for all flashcards (new ones start with it on). Word IPA: public packs in
+D69. Migration 0045 turns the IPA on for all flashcards (new ones start with it on). Word IPA: public packs in
 `content/ipa.mts` (`scripts/make-ipa.mts`), words already in the database via `scripts/ipa-sql.mts` → private SQL.
 
 ### To deploy to the preview (owner)

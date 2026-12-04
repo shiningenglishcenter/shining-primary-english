@@ -3,7 +3,14 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { buildRound } from "@/features/practice/round";
 import type { PracticeKind, VocabWord } from "@/features/practice/model";
-import { activityTexts, normText, spokenTexts, voiceKey, voicePath, voicesOf } from "@/features/practice/voice";
+import {
+  activityTexts,
+  normText,
+  spokenTexts,
+  voiceKey,
+  voicePath,
+  voicesOf,
+} from "@/features/practice/voice";
 import { buildPack, PACKS } from "../../scripts/content-v2-lib.mts";
 import type { Pack } from "../../content/v2/types.mts";
 
@@ -28,8 +35,9 @@ describe("recorded voice (D67)", () => {
   // voice files are made from, or it would fall back to the device voice.
   for (const [file, mod] of PACKS.slice(0, 3)) {
     it(`${file}: the voice list covers what rounds read aloud`, async () => {
-      const pack = ((await import(pathToFileURL(resolve(process.cwd(), "scripts", mod)).href)) as { PACK: Pack })
-        .PACK;
+      const pack = (
+        (await import(pathToFileURL(resolve(process.cwd(), "scripts", mod)).href)) as { PACK: Pack }
+      ).PACK;
       const words = new Map<string, VocabWord[]>(
         pack.units.map((u) => [
           u.code,

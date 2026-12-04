@@ -1,5 +1,5 @@
 -- =============================================================================
--- 0045 IPA ON FLASHCARDS BY DEFAULT (ARCHITECTURE D68)
+-- 0045 IPA ON FLASHCARDS BY DEFAULT (ARCHITECTURE D69)
 --   * Every flashcards activity shows the British IPA under the word (the
 --     teacher can still switch it off per activity). Teachers' open drafts of
 --     flashcards get the same setting, so publishing a draft keeps it on.
