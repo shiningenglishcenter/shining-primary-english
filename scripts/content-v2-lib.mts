@@ -145,7 +145,7 @@ function unitActivities(pack: Pack, u: Unit): Act[] {
   const re = rearrange(sent, u.code);
   const read = reading(u);
   const acts: Act[] = [
-    { kind: "flashcards", en: "Flashcards", vi: "Thẻ từ: nhìn, nghe, nhớ", content: {} },
+    { kind: "flashcards", en: "Flashcards", vi: "Thẻ từ: nhìn, nghe, nhớ", content: {}, settings: { ipa: true } },
     { kind: "look_choose", en: "Look and choose", vi: "Nhìn hình chọn từ", content: {} },
     { kind: "listen_choose", en: "Listen and choose", vi: "Nghe và chọn hình", content: {} },
     { kind: "match", en: "Match", vi: "Nối từ với hình", content: {} },
@@ -210,7 +210,7 @@ function reviewActivities(pack: Pack, units: Unit[], codes: string[], where: str
   const sent = take(sentences, 3);
   const w = { units: codes };
   return [
-    { kind: "flashcards", en: "Flashcards", vi: "Thẻ từ: ôn lại", content: w },
+    { kind: "flashcards", en: "Flashcards", vi: "Thẻ từ: ôn lại", content: w, settings: { ipa: true } },
     { kind: "look_choose", en: "Look and choose", vi: "Nhìn hình chọn từ", content: w },
     { kind: "listen_choose", en: "Listen and choose", vi: "Nghe và chọn hình", content: w },
     { kind: "match_meaning", en: "Match the meanings", vi: "Nối từ với nghĩa", content: w },

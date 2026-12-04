@@ -250,7 +250,7 @@ export const settingsSchema = z.object({
   writeHint: z.enum(WRITE_HINTS).default("slots"),
   /** Yes/No pictures (D48): "Yes"/"No", or a question with full answers ("Yes, it is."). */
   yesNo: z.enum(["short", "full"]).default("short"),
-  /** Flashcards: show the British IPA under the word, for older classes (D53). */
+  /** Flashcards: show the British IPA under the word (D53; on for new flashcards since D68). */
   ipa: z.boolean().default(false),
 });
 export type PlaySettings = z.infer<typeof settingsSchema>;
@@ -262,6 +262,11 @@ export const DEFAULT_SETTINGS: PlaySettings = {
   writeHint: "slots",
   yesNo: "short",
 };
+/** Settings a new activity starts with (D68: flashcards show the IPA). */
+export function defaultSettingsFor(kind: PracticeKind): Partial<PlaySettings> {
+  return kind === "flashcards" ? { ipa: true } : {};
+}
+
 export function settingsOf(raw: unknown): PlaySettings {
   const r = settingsSchema.safeParse(raw ?? {});
   return r.success ? r.data : DEFAULT_SETTINGS;

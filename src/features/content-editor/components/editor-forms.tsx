@@ -842,7 +842,7 @@ function ActivityEditorForm({
                   defaultChecked={activity.settings.ipa}
                   className="size-4 accent-ink"
                 />
-                Hiện phiên âm (IPA, giọng Anh) dưới từ — cho lớp lớn. Phiên âm sửa ở danh sách từ của chủ đề.
+                Hiện phiên âm (IPA, giọng Anh) dưới từ. Phiên âm sửa ở tab Từ vựng của chủ đề.
               </label>
             ) : activity.settings.ipa ? (
               <input type="hidden" name="ipa" value="on" />

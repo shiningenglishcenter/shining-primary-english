@@ -15,6 +15,7 @@ import {
   PRACTICE_KINDS,
   KIND_LABEL_VI,
   settingsOf,
+  defaultSettingsFor,
   WRITE_HINTS,
   type PlaySettings,
   type PracticeKind,
@@ -304,6 +305,7 @@ export async function createActivity(_prev: FormState, formData: FormData): Prom
       sort_order: 999,
       status: "draft",
       content: emptyContentFor(kind.data),
+      settings: defaultSettingsFor(kind.data),
       created_by: me.id,
     })
     .select("id")
@@ -353,6 +355,7 @@ export async function quickCreateWordActivities(_prev: FormState, formData: Form
       sort_order: start + (i + 1) * 10,
       status: "draft",
       content: emptyContentFor(kind),
+      settings: defaultSettingsFor(kind),
       created_by: me.id,
     })),
   );

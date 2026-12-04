@@ -69,7 +69,8 @@ test.describe("teacher feedback round 3", () => {
 
     await addActivity("Thẻ từ");
     await activityTab(teacher, "Cài đặt");
-    await af().getByTestId("ipa-toggle").locator("input").check();
+    // D68: new flashcards start with the IPA on
+    await expect(af().getByTestId("ipa-toggle").locator("input")).toBeChecked();
     await publish();
 
     await addActivity("Nghe và viết từ");
