@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { emojiSrc } from "@/features/practice/emoji";
+import { emojiSrc, isLibraryPicture } from "@/features/practice/emoji";
 import { cn } from "@/lib/utils";
 
 /** Sunny, the SHINING sun from the logo, as the children's guide. */
@@ -72,8 +72,14 @@ export function Pic({
   size = 64,
   alt = "",
   className,
+  fill,
 }: {
   code: string | null | undefined;
+  /**
+   * A library picture (square, with a background) in a round holder: fill the
+   * holder as a circle instead of sitting on top of it. Emoji are unchanged.
+   */
+  fill?: number;
   /** Uploaded picture (signed URL, A1): wins over the emoji. */
   image?: string | null;
   size?: number;
@@ -95,6 +101,24 @@ export function Pic({
     );
   }
   const src = emojiSrc(code);
+  if (src && isLibraryPicture(code)) {
+    const px = fill ?? size;
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        width={px}
+        height={px}
+        unoptimized
+        draggable={false}
+        className={cn(
+          "pointer-events-none object-cover select-none",
+          fill ? "rounded-full" : "rounded-[22%]",
+          className,
+        )}
+      />
+    );
+  }
   if (!src) return <span style={{ width: size, height: size }} className={cn("inline-block", className)} />;
   return (
     <Image

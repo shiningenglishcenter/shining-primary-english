@@ -125,7 +125,7 @@ async function StudentHome({ searchParams }: { searchParams: SearchParams }) {
                 data-testid="topic"
               >
                 <span className="flex size-20 items-center justify-center rounded-full bg-k-tile">
-                  <Pic code={t.emoji} size={60} />
+                  <Pic code={t.emoji} size={60} fill={80} />
                 </span>
                 <span className="mt-1 text-[19px] leading-tight font-black">{t.titleEn}</span>
                 {lang === "vi" ? <span className="text-sm font-bold text-k-soft">{t.titleVi}</span> : null}

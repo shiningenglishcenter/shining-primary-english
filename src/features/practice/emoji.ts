@@ -19,6 +19,11 @@ export function codeToEmoji(code: string): string {
   return points.every((p) => p >= 0 && p <= 0x10ffff) ? String.fromCodePoint(...points) : "";
 }
 
+/** Pictures from SHINING's own library (D68): square, with a background, unlike emoji. */
+export function isLibraryPicture(code: string | null | undefined): boolean {
+  return Boolean(code && /^f1[0-9a-f]{3}$/.test(code));
+}
+
 export function emojiSrc(code: string | null | undefined): string | null {
   return code && EMOJI_CODE_PATTERN.test(code) ? `/emoji/${code}.webp` : null;
 }

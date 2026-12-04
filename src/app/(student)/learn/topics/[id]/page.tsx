@@ -38,7 +38,7 @@ async function TopicView({ params }: { params: Promise<{ id: string }> }) {
 
       <section className="mt-4 flex items-center gap-4">
         <span className="flex size-24 shrink-0 items-center justify-center rounded-full bg-k-surface shadow-[0_4px_0_var(--k-line)]">
-          <Pic code={topic.emoji} size={72} className="animate-kid-float" />
+          <Pic code={topic.emoji} size={72} fill={96} className="animate-kid-float" />
         </span>
         <div>
           <h1 className="font-kid-display text-[30px] leading-tight font-bold" data-testid="page-title">
