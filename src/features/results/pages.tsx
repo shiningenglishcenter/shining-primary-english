@@ -21,6 +21,7 @@ import { getLevelCatalog } from "@/features/practice/catalog";
 import {
   classStudents,
   getStudent,
+  defaultResultClassId,
   listResultClasses,
   practiceRecords,
   guestAttempts,
@@ -349,7 +350,9 @@ export async function ResultsHome({
     );
   }
   const f = filtersOf(sp, cat);
-  const cls = classes.find((c) => c.id === one(sp.class)) ?? classes[0]!;
+  const chosen = classes.find((c) => c.id === one(sp.class));
+  const fallbackId = chosen ? null : await defaultResultClassId(classes);
+  const cls = chosen ?? classes.find((c) => c.id === fallbackId) ?? classes[0]!;
   const students = await classStudents(cls.id);
   const { records, activities, topics } = await practiceRecords(
     students.map((s) => s.id),

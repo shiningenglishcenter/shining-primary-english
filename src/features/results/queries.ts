@@ -23,6 +23,46 @@ export async function listResultClasses(): Promise<ClassOption[]> {
   return (data ?? []) as ClassOption[];
 }
 
+/**
+ * The class to open when none is chosen: the one whose pupil practised
+ * most recently, so a teacher lands where the new results are (D71). Falls back to
+ * the first class when nobody has practised.
+ */
+export async function defaultResultClassId(classes: ClassOption[]): Promise<string | null> {
+  if (classes.length <= 1) return classes[0]?.id ?? null;
+  const supabase = await createClient();
+  const { data: enrolments } = await supabase
+    .from("class_students")
+    .select("class_id, student_id")
+    .in(
+      "class_id",
+      classes.map((c) => c.id),
+    )
+    .is("left_at", null);
+  const classOf = new Map<string, string>();
+  for (const e of enrolments ?? []) classOf.set(e.student_id as string, e.class_id as string);
+  // Small batches keep the request URL short for an admin with many pupils.
+  const ids = [...classOf.keys()];
+  const batches: string[][] = [];
+  for (let i = 0; i < ids.length; i += 150) batches.push(ids.slice(i, i + 150));
+  const latest = await Promise.all(
+    batches.map(async (batch) => {
+      const { data } = await supabase
+        .from("progress_records")
+        .select("student_id, recorded_at")
+        .in("student_id", batch)
+        .not("practice_activity_id", "is", null)
+        .order("recorded_at", { ascending: false })
+        .limit(1);
+      return data?.[0] as { student_id: string; recorded_at: string } | undefined;
+    }),
+  );
+  const newest = latest
+    .filter((r) => r !== undefined)
+    .sort((a, b) => b.recorded_at.localeCompare(a.recorded_at))[0];
+  return (newest && classOf.get(newest.student_id)) ?? classes[0]!.id;
+}
+
 export type StudentRow = { id: string; code: string; name: string };
 
 type StudentJoin = { id: string; student_code: string; full_name: string; english_name: string | null };
