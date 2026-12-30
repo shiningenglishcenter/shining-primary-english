@@ -168,19 +168,27 @@ export async function getTopicWords(
   levelCode?: string,
 ): Promise<VocabWord[]> {
   const supabase = await createClient();
-  const base = supabase
+  let topicIds = [topicId];
+  if (units.length && levelCode) {
+    // Topic ids first, then words by topic id. Filtering words through the
+    // embedded topic made RLS check every word of every level (~7 s, D70).
+    const { data: topics, error } = await supabase
+      .from("topics")
+      .select("id, level:levels!inner(code)")
+      .in("code", units)
+      .eq("level.code", levelCode)
+      .is("deleted_at", null);
+    if (error) throw new Error(`getTopicWords topics: ${error.code}`);
+    topicIds = (topics ?? []).map((t) => t.id as string);
+    if (!topicIds.length) return [];
+  }
+  const { data, error } = await supabase
     .from("vocabulary")
-    .select(
-      "word, meaning_vi, emoji, image_path, ipa, topic:topics!inner(code, deleted_at, level:levels!inner(code))",
-    )
+    .select("word, meaning_vi, emoji, image_path, ipa")
+    .in("topic_id", topicIds)
     .eq("status", "published")
     .is("deleted_at", null)
-    .is("topic.deleted_at", null)
     .order("word");
-  const { data, error } =
-    units.length && levelCode
-      ? await base.in("topic.code", units).eq("topic.level.code", levelCode)
-      : await base.eq("topic_id", topicId);
   if (error) throw new Error(`getTopicWords: ${error.code}`);
   return withImages(
     (data ?? []).map((w) => ({
