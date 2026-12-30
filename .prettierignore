@@ -7,3 +7,6 @@ package-lock.json
 playwright-report
 test-results
 *.md
+.claude/skills
+# Written by scripts/add-pictures.mts
+content/pictures/index.json

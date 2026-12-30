@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { emojiSrc } from "@/features/practice/emoji";
+import { emojiSrc, isLibraryPicture } from "@/features/practice/emoji";
 import { cn } from "@/lib/utils";
 
 /** Sunny, the SHINING sun from the logo, as the children's guide. */
@@ -68,16 +68,57 @@ export { Wordmark } from "@/components/brand/logo";
 
 export function Pic({
   code,
+  image,
   size = 64,
   alt = "",
   className,
+  fill,
 }: {
   code: string | null | undefined;
+  /**
+   * A library picture (square, with a background) in a round holder: fill the
+   * holder as a circle instead of sitting on top of it. Emoji are unchanged.
+   */
+  fill?: number;
+  /** Uploaded picture (signed URL, A1): wins over the emoji. */
+  image?: string | null;
   size?: number;
   alt?: string;
   className?: string;
 }) {
+  if (image) {
+    return (
+      // A short-lived signed Storage URL: not for the image optimiser.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={image}
+        alt={alt}
+        width={size}
+        height={size}
+        draggable={false}
+        className={cn("pointer-events-none aspect-square rounded-2xl object-contain select-none", className)}
+      />
+    );
+  }
   const src = emojiSrc(code);
+  if (src && isLibraryPicture(code)) {
+    const px = fill ?? size;
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        width={px}
+        height={px}
+        unoptimized
+        draggable={false}
+        className={cn(
+          "pointer-events-none object-cover select-none",
+          fill ? "rounded-full" : "rounded-[22%]",
+          className,
+        )}
+      />
+    );
+  }
   if (!src) return <span style={{ width: size, height: size }} className={cn("inline-block", className)} />;
   return (
     <Image
@@ -131,6 +172,55 @@ export function StarBadge({ value }: { value: number }) {
     <span className="inline-flex items-center gap-1.5 rounded-full bg-k-surface px-3.5 py-1.5 text-lg font-black text-k-ink shadow-[0_3px_0_var(--k-line)]">
       <StarIcon on size={22} />
       <span data-testid="star-total">{value}</span>
+    </span>
+  );
+}
+
+/** "This/These …" → a hand pointing close by; "That/Those …" → pointing far away (C1, D45). */
+export function pointOf(sentence: string): "near" | "far" | null {
+  const s = sentence.trim();
+  if (/^(this|these)\b/i.test(s)) return "near";
+  if (/^(that|those)\b/i.test(s)) return "far";
+  return null;
+}
+
+const HAND = "1f449"; // 👉
+
+/** A picture with a pointing hand: next to it for "this", across the frame for "that". */
+export function PointPic({
+  code,
+  size,
+  point,
+}: {
+  code: string | null | undefined;
+  size: number;
+  point: "near" | "far" | null;
+}) {
+  if (!point || !code) return <Pic code={code} size={size} />;
+  const near = point === "near";
+  // Same square as a plain picture: the object shrinks to make room for the hand.
+  const thing = Math.round(size * (near ? 0.78 : 0.46));
+  const hand = Math.round(size * (near ? 0.44 : 0.38));
+  return (
+    <span
+      className="relative inline-block"
+      style={{ width: size, height: size }}
+      data-testid="point-pic"
+      data-point={point}
+    >
+      <span className="absolute top-0 right-0">
+        <Pic code={code} size={thing} />
+      </span>
+      {near ? null : (
+        <span
+          aria-hidden="true"
+          className="absolute rotate-[-35deg] border-t-4 border-dotted border-k-soft/50"
+          style={{ left: hand * 0.8, width: size * 0.42, top: size * 0.55 }}
+        />
+      )}
+      <span className="absolute bottom-0 left-0 -rotate-[30deg]">
+        <Pic code={HAND} size={hand} />
+      </span>
     </span>
   );
 }

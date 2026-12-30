@@ -1,6 +1,6 @@
 # Project Status
 
-_Last updated: 2026-11-12_
+_Last updated: 2026-11-26_
 
 ## Completed milestones
 **Milestone 0 — Discovery & architecture** ✅
@@ -99,6 +99,103 @@ From the owner's demo with teachers:
   guide overview of all programmes and topics; links to emoji sites.
 - 12 trial student accounts (`hs.thu01`–`hs.thu12`) in class `SAMPLE-TRIAL` on `shining-dev`.
 
+### Phase 1.4 — Teacher feedback, round 1 (2026-11-20, branch `milestone-2-feedback`)
+From the 9 pilot teachers' feedback (`/admin/gop-y`; averages: pupils like it 4.6, ready 4.0, easy to prepare 2.8,
+results page 2.8). D40, D41.
+- **C3** Yes/No (also inside listening, reading and skills challenge): one answer only; wrong → answer shown,
+  next question after 3 s. The editor explains this under "Sai … lần".
+- **C4** Sounds checked on Listen Yes/No; a small one-time "Bật tiếng để nghe" / "Turn the sound on" tip when
+  the browser blocks audio, and once per iPhone/iPad (silent switch).
+- **C5** Match: 4 pairs per screen on phones, up to 6 on tablets/desktops (12 words per activity).
+- **C8** Every seeded Starters/GS1 sentence activity now has ≥ 6 questions (Starters: +1 fill-in, +2 sentences
+  per topic; GS1: +2 Yes/No, +3 fill-in, +3 sentences, +3 reading questions per unit) — migration 0025 leaves
+  activities a teacher edited alone. Word games with fewer than 6 words repeat words up to 6 questions.
+  **Not changed**: the 13 video activities (4 questions each) — questions must match each song; teachers who
+  watch them can add questions in the editor.
+- **C10** Flashcards flip to show the Vietnamese meaning.
+- **A2** Topic editor: "Bước tiếp theo: tạo bài luyện" box after the word list with **"Tạo nhanh … bài từ danh
+  sách từ"** (5 draft word games, kinds already in the topic skipped).
+- `docs/DESIGN_SYSTEM.md` and the UI/UX Pro Max skill (`.claude/skills/ui-ux-pro-max/`, MIT).
+
+### Phase 1.5 — Teacher feedback, round 2 (2026-11-20, same branch)
+Owner decisions: uploads ≤ 2 MB and visible through guest links; "practise the mistakes" earns no stars but is
+recorded. D42–D45.
+- **A1** Picture picker on every emoji field (search in English or Vietnamese, suggestions for the word) and
+  picture upload per word (shrunk to ≤ 512 px in the browser).
+- **B1–B3** Results: "Xem chi tiết" button per student; latest rounds with the questions missed; every round per
+  activity; "Cả lớp hay sai" box and a full view ranked by number of students.
+- **C2** End screen: "Xem lại câu chưa đúng" with the answers and "Luyện lại câu sai"; no stars, recorded.
+- **C1** Garden, monkey in the tree, grandfather/grandmother (walking stick), frog jumping: new pictures; a
+  pointing hand for "This/That …" sentences. `this/that` needed no data change.
+
+### Phase 1.6 — Teacher feedback, round 3 (2026-11-21, same branch)
+Pronunciation deferred (owner). D46–D54.
+- Listen-and-write letter hints (4 levels per activity).
+- New activities: match English words with Vietnamese meanings (one in every topic), choose a sentence's meaning.
+- Full Yes/No answers ("Is this a dog?" → "Yes, it is.") as an activity setting, with an editor preview.
+- Explanations after each answer (teacher-written, per item; per-activity switch).
+- Video/audio pinned; questions open after watching, or at a time mark. **Teachers should try one real
+  YouTube activity**: playing time could not be checked offline (the "I've watched it" fallback was).
+- Sentence patterns on each topic (seeded for Starters and GS1); GS1 term reviews (Units 1–8, 9–16).
+- Login remembers usernames on the device; IPA on flashcards (British, seeded from Britfone);
+  teacher comment per topic with a message for parents.
+
+### Phase 1.7 — Editor redesign and programmes (2026-11-21, same branch)
+D55–D56, from the approved draft.
+- Bài luyện: programme tabs (Cambridge / Global Success) → level tabs; toolbar with "Thêm chủ đề" dialog,
+  bulk actions, search by topic or word, "cần hoàn thiện" filter.
+- Topic page in steps: Thông tin · Từ vựng · Mẫu câu · Bài luyện · Chia sẻ. IPA box when adding a word
+  (auto-filled if left empty); "Nhập nhiều từ một lúc"; drag or arrows to order activities.
+- Activity page: tabs Câu hỏi / Cài đặt / Chia sẻ, save bar always visible, live preview.
+- Admin: `/admin/programs` to add programmes (e.g. another textbook series) and levels.
+- Activity editor saves itself as a draft; pupils see changes only after "Xuất bản" / "Cập nhật cho học
+  sinh"; "Huỷ thay đổi" goes back (D59, migration 0034).
+- Listen and write: one more letter shown after each wrong try, e.g. h _ _ _ _ → h _ _ _ y (D58).
+- Every delete asks in an in-app dialog (D57); the "Thao tác" menu closes when clicking elsewhere.
+
+### Phase 1.8 — Content for every level and new practice (2026-11-23, same branch)
+D60–D65. All content published.
+- Movers 14 topics, Flyers 14 topics (+ 4 reviews, 4 grammar topics, 2 exam-practice topics each); GS2 16 units,
+  GS3/GS4/GS5 20 units (+ 4 reviews; grammar for GS4/GS5). About 1,350 words and 1,750 activities.
+- Starters: phonics in every topic, 2 grammar topics, exam practice. GS1: phonics in every unit.
+- New kinds: phonics, look/listen and write, listen and colour. Pupils: "Ôn lại từ hay sai"; difficulty labels.
+
+### Phase 1.9 — Cambridge levels from the coursebooks (2026-11-25, same branch)
+D66. Each Cambridge level follows its coursebook: 17 units in book order and names, 4 revisions, phonics,
+the book's exercises and listening. **Start!** (Starters): 68 book tracks and the practice test. **Move!**
+(Movers): 80 tracks and the practice test. **Fly!** (Flyers): the Drive copy of the audio zip is truncated,
+so 19 tracks are used and the other listening tasks are read aloud by the app until the full audio is
+uploaded. The packs and their SQL are private (not in the repo); the older Cambridge topics become drafts
+when the SQL runs. Global Success waits for the owner's materials.
+
+To deploy a book (owner): upload its tracks with `scripts/upload-book-audio.mts` (service key), then run
+`supabase/private/<level>_<book>_book.sql` in the SQL Editor. Re-running either is safe.
+
+### Phase 1.10 — Student pages: speed and feedback (2026-11-26, same branch)
+- Unit list and unit page read the pupil's stars in one flat query instead of embedding progress in every
+  activity (that embed cost ~0.6–1 s per page).
+- Tapping a programme, level, unit or activity: the link pulses with a spinner, the others fade and a bar
+  runs along the top until the page arrives (`useLinkStatus`, `LinkPending`).
+- Unit page: a "Show" dropdown (all / easy / medium / challenge / not done / done), remembered per device.
+- Book listening questions get pictures (private packs, `addPictures`); no app change needed.
+
+### Phase 1.11 — Recorded voice (2026-11-26, same branch)
+D67. The app reads aloud with Kokoro's British "emma" voice from pre-made files (migration 0044: public
+`voice` bucket, `voices` on topics and activities). `scripts/voice/` lists the sentences, makes the mp3s and
+uploads them; the `voice` workflow (run by hand: Actions → voice) does it once the repo has the SUPABASE_URL and
+SUPABASE_SERVICE_ROLE_KEY secrets. Teachers: "Giọng đọc" panel on the activity page and the topic's
+"Mẫu câu" tab — listen, record, upload, back to default. Leaving a game stops its recording and voice.
+
+### Phase 1.12 — Guide refresh, curriculum map (2026-11-27, same branch)
+GS1 follows the Tiếng Anh 1 book map (private SQL, run on shining-dev: words, book patterns, "Sentences from
+the book" per unit). Guide: new public page `/huong-dan/giao-trinh` (curriculum tree picture); teacher sections
+"Soạn & gửi bài" and "Xem kết quả" rewritten for the current editor (unit tabs, drafts and "Cập nhật cho học
+sinh", settings, voice panel, share) and results (5 views incl. "Từ/câu cả lớp hay sai"), with new screenshots.
+
+### Phase 1.13 — IPA on every flashcard (2026-12-04, same branch)
+D69. Migration 0045 turns the IPA on for all flashcards (new ones start with it on). Word IPA: public packs in
+`content/ipa.mts` (`scripts/make-ipa.mts`), words already in the database via `scripts/ipa-sql.mts` → private SQL.
+
 ### To deploy to the preview (owner)
 Supabase `shining-dev` → SQL Editor, in order (skip any already run):
 1. `supabase/migrations/20261110000013_practice.sql`
@@ -113,6 +210,29 @@ Supabase `shining-dev` → SQL Editor, in order (skip any already run):
 10. `supabase/migrations/20261113000022_guest_links.sql`
 11. `supabase/migrations/20261113000023_feedback.sql`
 12. `supabase/migrations/20261113000024_feedback_required_catalog.sql`
+13. `supabase/migrations/20261120000025_more_questions.sql` (C8; safe to re-run, touches only unedited activities)
+14. `supabase/migrations/20261120000026_word_images.sql` (A1)
+15. `supabase/migrations/20261120000027_practice_retry.sql` (C2)
+16. `supabase/migrations/20261120000028_clearer_pictures.sql` (C1; touches only unedited rows)
+
+17. `supabase/migrations/20261121000029_meaning_kinds.sql` ← **run alone first** (new activity kinds)
+18. `supabase/migrations/20261121000030_patterns_reviews.sql`
+19. `supabase/migrations/20261121000031_round3_content.sql`
+20. `supabase/migrations/20261121000032_topic_comments.sql`
+21. `supabase/migrations/20261122000033_programs.sql` (D55; the app works without it, with the built-in list)
+22. `supabase/migrations/20261122000034_activity_drafts.sql` (D59; without it the editor does not autosave)
+23. `supabase/migrations/20261123000035_new_kinds.sql` ← **run alone first** (new activity kinds)
+24. `supabase/migrations/20261123000036_movers_content.sql`
+25. `supabase/migrations/20261123000037_flyers_content.sql`
+26. `supabase/migrations/20261123000038_gs2_content.sql`
+27. `supabase/migrations/20261123000039_gs3_content.sql`
+28. `supabase/migrations/20261123000040_gs4_content.sql`
+29. `supabase/migrations/20261123000041_gs5_content.sql`
+30. `supabase/migrations/20261123000042_starters_extra.sql`
+31. `supabase/migrations/20261123000043_gs1_extra.sql`
+
+**Run 14–20 before deploying Phases 1.5–1.6**: the new code reads `vocabulary.image_path` and
+`progress_records.is_retry`; students' pages fail until those columns exist.
 
 Vercel → Settings → Environment Variables: `SUPABASE_SERVICE_ROLE_KEY` must be set for **Preview** too
 (account creation and password reset need it). Settings → Deployment Protection: turn off Vercel
@@ -135,6 +255,24 @@ Flyers and G2–G5 content, as the owner decides.
 
 Phase 1.3: full e2e suite **57/57** on a local Supabase stack (2026-11-13), incl. guest links and login.
 
+Phase 1.4 (2026-11-20): DB **267/267**, unit **99/99**, e2e **64/64** on a local Supabase stack, incl. Yes/No single
+answer, flashcard flip, match 6/4 pairs (desktop/phone), sound tip, GS1 ≥ 6 questions, quick create.
+
+Phase 1.5 (2026-11-20): DB **287/287**, unit **108/108**, e2e **66/66** on a local Supabase stack, incl. picker
+(English/Vietnamese/suggestions), picture upload shown to pupils, 2 MB limit, retry round without stars, retry
+and mistakes on the teacher's student page, class "hay sai" view.
+
+Phase 1.6 (2026-11-21): DB **300/300**, unit **134/134**, e2e **72/72** on a local Supabase stack, incl. a teacher
+building every new kind and a pupil playing them, video gate fallback, GS1 review, remembered username,
+parent message.
+
+Phase 1.8 (2026-11-23): DB **317/317**, unit **143/143** (every generated activity checked against the app's
+schemas), e2e **79/79**, incl. phonics, listen and colour, look and write, missed-words review, difficulty labels.
+
+Phase 1.7 (2026-11-22): DB **317/317**, unit **135/135**, e2e **75/75** on a local Supabase stack, incl. programme/
+level tabs, add-topic dialog, many words at once with IPA, activity reorder, live preview, save bar, and an admin
+adding a programme and level that show as tabs.
+
 Phase 1 e2e: levels open with their themes; a student plays all 8 games of a topic and earns 3 stars each;
 a wrong first answer costs the point; editor is staff-only; a teacher builds a Movers topic (words,
 word game, sentence game with validation) and students see it only after publishing.
@@ -150,7 +288,7 @@ Still not run against a hosted Supabase project — required before production (
   organization repos, and forbids commercial use): sample data only, no real students until Vercel Pro.
 
 ## Technical decisions
-See `ARCHITECTURE.md` §2 (D1–D39; Phase 1.1: D25–D28; Phase 1.2: D29–D34; Phase 1.3: D35–D39). New in M1: D18 (Cache Components + proxy/guard split), D19 (profile
+See `ARCHITECTURE.md` §2 (D1–D65; Phase 1.8: D60–D65; Phase 1.7: D55–D59; Phase 1.6: D46–D54; Phase 1.5: D42–D45; Phase 1.4: D40–D41; Phase 1.1: D25–D28; Phase 1.2: D29–D34; Phase 1.3: D35–D39). New in M1: D18 (Cache Components + proxy/guard split), D19 (profile
 provisioning), D20 (Vietnamese UI, self-hosted font). New in M2: D21 (reduced scope), D22 (levels, codes,
 usernames, passwords).
 
@@ -160,6 +298,14 @@ usernames, passwords).
    assessment for overseas hosting; confirm Decree 333/2026 localisation does not apply.
 
 ## Resolved decisions
+- 2026-11-20 — **Pronunciation deferred** (recording, browser speech recognition, paid scoring): too many open
+  questions (consent for children's voices sent abroad, iPhone support, cost). Researched options kept for later:
+  Azure Speech Pronunciation Assessment (~$1–1.32 per audio hour, 5 free hours/month; ≈ $35–45/month for 200
+  pupils), SpeechSuper (≈ $150–180), Speechace (≈ $240). Round 3 without pronunciation: hints for listen-and-write,
+  match Vietnamese meanings, full Yes/No answers, grammar explanations, video pinned/questions after watching,
+  sentence patterns and term reviews.
+- 2026-11-20 — Teacher feedback rounds 1–2: Yes/No one answer; uploads ≤ 2 MB, visible on guest links;
+  "practise the mistakes" earns no stars but is recorded (D40–D45).
 - 2026-11-12 — Hints configurable, default on, move on after 3 wrong answers; 2/1/0 points per question;
   results use the latest attempt; results pages for teachers; student UI EN (default) / VI only for
   students; video exercises published directly, teachers fix later (D29–D31).

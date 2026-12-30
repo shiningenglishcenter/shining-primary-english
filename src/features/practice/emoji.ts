@@ -14,7 +14,14 @@ export function emojiToCode(emoji: string): string {
 }
 
 export function codeToEmoji(code: string): string {
-  return String.fromCodePoint(...code.split("-").map((h) => parseInt(h, 16)));
+  const points = code.split("-").map((h) => parseInt(h, 16));
+  // A code outside Unicode would throw and break the page: show nothing instead.
+  return points.every((p) => p >= 0 && p <= 0x10ffff) ? String.fromCodePoint(...points) : "";
+}
+
+/** Pictures from SHINING's own library (D68): square, with a background, unlike emoji. */
+export function isLibraryPicture(code: string | null | undefined): boolean {
+  return Boolean(code && /^f1[0-9a-f]{3}$/.test(code));
 }
 
 export function emojiSrc(code: string | null | undefined): string | null {

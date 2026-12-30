@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { loginFromScratch } from "./helpers";
+import { activityTab, loginFromScratch, openNewTopicForm, publishTopic, topicTab } from "./helpers";
 
 /** Phase 1: practice library (students) and content editor (staff). */
 
@@ -61,13 +61,13 @@ test.describe("student practice library", () => {
     await loginFromScratch(page, "hs.an");
     await page.goto("/learn?level=starters");
     await expect(page.locator("[data-level=starters]")).toBeVisible();
-    await expect(page.getByTestId("topic")).toHaveCount(12);
+    await expect(page.getByTestId("topic")).toHaveCount(16); // 12 topics, 2 grammar, 2 exam practice (D60)
     await page.getByRole("link", { name: "Flyers" }).click();
     await expect(page.locator("[data-level=flyers]")).toBeVisible();
-    await expect(page.getByTestId("no-topics")).toBeVisible();
+    await expect(page.getByTestId("topic")).toHaveCount(24); // D60: 14 topics, 4 reviews, 4 grammar, 2 exam
     await page.getByRole("link", { name: "Global Success" }).click();
     await expect(page.locator("[data-level=g1]")).toBeVisible();
-    await expect(page.getByTestId("topic")).toHaveCount(16);
+    await expect(page.getByTestId("topic")).toHaveCount(18); // 16 units + 2 term reviews
   });
 
   test("English by default; Vietnamese on request, remembered", async ({ page }) => {
@@ -83,12 +83,12 @@ test.describe("student practice library", () => {
   });
 
   test("a student plays every game of a topic and earns stars", async ({ page }) => {
-    test.setTimeout(150_000); // 11 activities, played to the end
+    test.setTimeout(180_000); // 13 activities, played to the end
 
     await loginFromScratch(page, "hs.an");
     await page.goto("/learn?level=starters");
     await page.getByTestId("topic").filter({ hasText: "Transport" }).click();
-    await expect(page.getByTestId("activity")).toHaveCount(11);
+    await expect(page.getByTestId("activity")).toHaveCount(13); // + phonics (D61)
     const hrefs = await page
       .getByTestId("activity")
       .evaluateAll((els) => els.map((e) => e.getAttribute("href")!));
@@ -102,15 +102,16 @@ test.describe("student practice library", () => {
       page.getByTestId("activity").first().getByRole("img", { name: "3 out of 3 stars" }),
     ).toBeVisible();
     await page.goto("/learn?level=starters");
-    await expect(page.getByTestId("topic").filter({ hasText: "Transport" })).toContainText("11/11");
+    await expect(page.getByTestId("topic").filter({ hasText: "Transport" })).toContainText("13/13");
   });
 
   test("a wrong answer offers a hint and earns 1 point instead of 2", async ({ page }) => {
     await loginFromScratch(page, "hs.an");
     await page.goto("/learn?level=starters");
     await page.getByTestId("topic").filter({ hasText: "Colours" }).click();
-    await page.getByTestId("activity").filter({ hasText: "Yes or no?" }).click();
-    await page.locator("[data-testid=option]:not([data-correct])").click();
+    // Yes/No allows a single answer (C3), so use a three-option game.
+    await page.getByTestId("activity").filter({ hasText: "Complete the sentence" }).click();
+    await page.locator("[data-testid=option]:not([data-correct])").first().click();
     await expect(page.getByTestId("feedback-wrong")).toContainText("2 tries left");
     await page.getByTestId("hint-button").click();
     await expect(page.getByTestId("hint-text")).toBeVisible();
@@ -155,7 +156,7 @@ test.describe("practice content editor", () => {
     const teacher = await as(browser, "gv.lan");
     await teacher.goto("/teacher/content?level=movers");
     const topicName = `Weather ${run}`;
-    const form = teacher.getByTestId("new-topic-form");
+    const form = await openNewTopicForm(teacher);
     await form.getByLabel("Tên chủ đề (tiếng Anh)").fill(topicName);
     await form.getByLabel("Tên chủ đề (tiếng Việt)").fill("Thời tiết");
     await form.getByLabel("Hình (dán emoji)").fill("☀️");
@@ -181,14 +182,14 @@ test.describe("practice content editor", () => {
     const af = () => teacher.getByTestId("activity-form").locator("visible=true");
 
     // a word game + a sentence game
+    await topicTab(teacher, "activities");
     await teacher
       .getByLabel("Dạng bài mới")
       .locator("visible=true")
       .selectOption({ label: "Nhìn hình chọn từ" });
     await teacher.getByRole("button", { name: "Thêm bài" }).locator("visible=true").click();
     await expect(af().getByTestId("word-picker")).toBeVisible();
-    await af().getByLabel("Trạng thái").selectOption("published");
-    await af().getByRole("button", { name: "Lưu bài" }).click();
+    await af().getByRole("button", { name: "Xuất bản", exact: true }).click();
     await expect(af().getByTestId("form-success")).toHaveText("Đã lưu và xuất bản.");
 
     await teacher.getByRole("link", { name: topicName }).locator("visible=true").click();
@@ -201,11 +202,10 @@ test.describe("practice content editor", () => {
     await af().getByLabel("Câu 1", { exact: true }).fill("It is sunny today.");
     await af().getByLabel("Đáp án đúng câu 1").fill("sunny");
     await af().getByLabel("Đáp án sai 1 câu 1").fill("rainy");
-    await af().getByLabel("Trạng thái").selectOption("published");
-    await af().getByRole("button", { name: "Lưu bài" }).click();
+    await af().getByRole("button", { name: "Xuất bản", exact: true }).click();
     await expect(af().getByTestId("form-error")).toContainText("Câu 1: Câu phải có chỗ trống ___");
     await af().getByLabel("Câu 1", { exact: true }).fill("It is ___ today.");
-    await af().getByRole("button", { name: "Lưu bài" }).click();
+    await af().getByRole("button", { name: "Xuất bản", exact: true }).click();
     await expect(af().getByTestId("form-success")).toHaveText("Đã lưu và xuất bản.");
 
     // still a draft topic: students don't see it
@@ -215,15 +215,7 @@ test.describe("practice content editor", () => {
 
     // publish the topic
     await teacher.getByRole("link", { name: topicName }).locator("visible=true").click();
-    await teacher
-      .getByTestId("topic-form")
-      .locator("visible=true")
-      .getByLabel("Trạng thái")
-      .selectOption("published");
-    await teacher.getByRole("button", { name: "Lưu chủ đề" }).locator("visible=true").click();
-    await expect(
-      teacher.getByTestId("topic-form").locator("visible=true").getByTestId("form-success"),
-    ).toHaveText("Đã lưu chủ đề.");
+    await publishTopic(teacher);
 
     await kid.goto("/learn?level=movers");
     await kid.getByTestId("topic").filter({ hasText: topicName }).click();
@@ -245,6 +237,7 @@ test.describe("guest links (no login needed)", () => {
     const teacher = await as(browser, "gv.lan");
     await teacher.goto("/teacher/content?level=starters");
     await teacher.getByRole("link", { name: "Colours" }).first().click();
+    await topicTab(teacher, "activities");
     await teacher
       .getByRole("link", { name: /Nhìn hình chọn từ/ })
       .locator("visible=true")
@@ -252,6 +245,7 @@ test.describe("guest links (no login needed)", () => {
       .click();
     await expect(teacher).toHaveURL(/\/teacher\/content\/activities\//);
     const editorUrl = teacher.url();
+    await activityTab(teacher, "Chia sẻ");
     const panel = teacher.getByTestId("guest-link").locator("visible=true");
     const toggle = panel.getByTestId("guest-switch");
     if ((await toggle.getAttribute("aria-checked")) === "true") await toggle.click(); // clean state from a rerun
@@ -274,6 +268,7 @@ test.describe("guest links (no login needed)", () => {
     await expect(teacher.getByTestId("results-guests")).toContainText(name);
 
     await teacher.goto(editorUrl);
+    await activityTab(teacher, "Chia sẻ");
     const toggle2 = teacher.getByTestId("guest-link").locator("visible=true").getByTestId("guest-switch");
     await toggle2.click();
     await expect(toggle2).toHaveAttribute("aria-checked", "false");
@@ -290,7 +285,14 @@ test.describe("user guide", () => {
     await expect(page.getByTestId("page-title")).toHaveText("Hướng dẫn sử dụng SHINING");
     await expect(page.locator("#soan-bai img").first()).toBeVisible();
     await expect(page.getByTestId("guide-overview")).toContainText("Starters");
-    await expect(page.getByTestId("guide-overview")).toContainText("12 chủ đề");
+    await expect(page.getByTestId("guide-overview")).toContainText("16 chủ đề");
+  });
+
+  test("curriculum map page opens without logging in", async ({ page }) => {
+    await page.goto("/huong-dan");
+    await page.getByRole("link", { name: "Giáo trình" }).click();
+    await expect(page).toHaveURL(/\/huong-dan\/giao-trinh$/);
+    await expect(page.getByRole("img", { name: /Sơ đồ giáo trình/ })).toBeVisible();
   });
 });
 

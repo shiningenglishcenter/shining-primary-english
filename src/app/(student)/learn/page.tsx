@@ -7,15 +7,18 @@ import { KidPage, LevelTabs } from "@/features/practice/components/kid-page";
 import { Pic, StarBadge, Stars, Sunny } from "@/features/practice/components/kid-ui";
 import { getMessages } from "@/features/i18n/server";
 import { KidSkeleton } from "@/features/practice/components/kid-skeleton";
-import { levelByCode, levelBySlug, PRACTICE_LEVELS, topicNoun } from "@/features/practice/model";
+import { LinkPending } from "@/features/practice/components/link-pending";
+import { levelByCode, levelBySlug, topicNoun, type LevelCatalog } from "@/features/practice/model";
+import { getLevelCatalog } from "@/features/practice/catalog";
 import { listTopics } from "@/features/practice/queries";
+import { missedWords } from "@/features/practice/review";
 
 export const metadata: Metadata = { title: "Học bài" };
 
 type SearchParams = Promise<{ level?: string | string[] }>;
 
 /** Without ?level=, open the level of the student's class (else Starters). */
-async function defaultLevelSlug(): Promise<string> {
+async function defaultLevelSlug(cat: LevelCatalog): Promise<string> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("classes")
@@ -23,19 +26,24 @@ async function defaultLevelSlug(): Promise<string> {
     .eq("is_active", true)
     .limit(5);
   for (const row of data ?? []) {
-    const lvl = levelByCode((row.level as unknown as { code: string } | null)?.code);
+    const lvl = levelByCode((row.level as unknown as { code: string } | null)?.code, cat);
     if (lvl) return lvl.slug;
   }
-  return PRACTICE_LEVELS[0].slug;
+  return cat.levels[0]!.slug;
 }
 
 async function StudentHome({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const requested = typeof sp.level === "string" ? sp.level : undefined;
   // Independent round trips run together (RLS still guards the class read).
-  const [user, slug] = await Promise.all([requireRole("student"), requested ?? defaultLevelSlug()]);
-  const level = levelBySlug(slug);
-  const [topics, { lang, t: m }] = await Promise.all([listTopics(level), getMessages()]);
+  const cat = await getLevelCatalog();
+  const [user, slug] = await Promise.all([requireRole("student"), requested ?? defaultLevelSlug(cat)]);
+  const level = levelBySlug(slug, cat);
+  const [topics, { lang, t: m }, missed] = await Promise.all([
+    listTopics(level),
+    getMessages(),
+    missedWords(),
+  ]);
   const name = user.displayName ?? user.fullName;
   const totalStars = topics.reduce((n, t) => n + t.stars, 0);
   const done = topics.reduce((n, t) => n + t.done, 0);
@@ -60,6 +68,24 @@ async function StudentHome({ searchParams }: { searchParams: SearchParams }) {
       <div className="mt-4">
         <LevelTabs current={level} />
       </div>
+
+      {missed.length > 0 ? (
+        <Link
+          href="/learn/review"
+          className="kid-press mt-4 flex items-center gap-3 rounded-3xl bg-k-accent-soft px-4 py-3"
+          data-testid="review-card"
+        >
+          <Sunny mood="think" size={48} className="shrink-0" />
+          <span className="flex-1">
+            <span className="block font-kid-display text-lg font-bold">{m.missedCard(missed.length)}</span>
+            <span className="text-sm font-bold text-k-soft">{m.missedCardHint}</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl">
+            →
+          </span>
+          <LinkPending />
+        </Link>
+      ) : null}
 
       <div className="mt-5 flex items-baseline justify-between gap-3">
         <h2 className="font-kid-display text-[22px] font-bold">
@@ -99,7 +125,7 @@ async function StudentHome({ searchParams }: { searchParams: SearchParams }) {
                 data-testid="topic"
               >
                 <span className="flex size-20 items-center justify-center rounded-full bg-k-tile">
-                  <Pic code={t.emoji} size={60} />
+                  <Pic code={t.emoji} size={60} fill={80} />
                 </span>
                 <span className="mt-1 text-[19px] leading-tight font-black">{t.titleEn}</span>
                 {lang === "vi" ? <span className="text-sm font-bold text-k-soft">{t.titleVi}</span> : null}
@@ -110,6 +136,7 @@ async function StudentHome({ searchParams }: { searchParams: SearchParams }) {
                 <span className="text-xs font-bold text-k-soft">
                   {m.activitiesOf(t.done, t.activityCount)}
                 </span>
+                <LinkPending />
               </Link>
             </li>
           ))}

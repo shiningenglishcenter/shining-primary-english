@@ -1,5 +1,6 @@
 "use client";
 
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUp, Loader2, Plus, Trash2, Upload } from "lucide-react";
@@ -16,11 +17,18 @@ import {
   parseYouTube,
   STEP_KINDS,
   WORD_KINDS,
+  COLOURS,
+  COLOUR_VI,
   emptyContentFor,
+  type Colour,
   type Media,
   type PracticeKind,
+  type Scene,
 } from "@/features/practice/model";
 import { createClient } from "@/lib/supabase/browser";
+import { toYesNoQuestion } from "@/features/practice/round";
+import { EmojiPickerButton } from "@/features/content-editor/components/emoji-picker";
+import { ScenePicture } from "@/features/practice/components/player";
 
 /**
  * Per-kind content editors for one practice activity. Each edits a plain
@@ -55,22 +63,54 @@ export function ContentFields({
 }) {
   if (WORD_KINDS.includes(kind)) {
     return (
-      <WordPicker
-        topicWords={topicWords}
-        value={Array.isArray(content.words) ? (content.words as string[]) : []}
-        onChange={(words) => onChange(words.length ? { words } : {})}
-      />
+      <>
+        {Array.isArray(content.units) && content.units.length ? (
+          <p className="rounded-md bg-sky-soft px-3 py-2 text-sm" data-testid="review-units">
+            Bài ôn tập: lấy từ vựng của {(content.units as string[]).join(", ")}.
+          </p>
+        ) : null}
+        <WordPicker
+          topicWords={topicWords}
+          value={Array.isArray(content.words) ? (content.words as string[]) : []}
+          onChange={(words) =>
+            onChange({
+              ...(content.units ? { units: content.units } : {}),
+              ...(words.length ? { words } : {}),
+            })
+          }
+        />
+      </>
     );
   }
   if (isSentenceKind(kind)) {
-    return (
+    const items = (
       <SentenceItems
         kind={kind}
         items={(content.items as SentenceDraft[] | undefined) ?? []}
-        onChange={(items) => onChange({ items })}
+        onChange={(items) => onChange({ ...content, items })}
       />
     );
+    if (kind !== "translate") return items;
+    const direction = content.direction === "vi_en" ? "vi_en" : "en_vi";
+    return (
+      <div className="flex flex-col gap-4">
+        <fieldset className={box} data-testid="translate-direction">
+          <legend className="px-1 text-sm font-semibold">Chiều dịch</legend>
+          <YesNo
+            name="direction"
+            value={direction === "en_vi"}
+            onChange={(en) => onChange({ ...content, direction: en ? "en_vi" : "vi_en" })}
+            yes="Câu tiếng Anh → chọn nghĩa tiếng Việt"
+            no="Câu tiếng Việt → chọn câu tiếng Anh"
+          />
+        </fieldset>
+        {items}
+      </div>
+    );
   }
+  if (kind === "phonics") return <PhonicsFields content={content} onChange={onChange} />;
+  if (kind === "write_answer") return <WriteAnswerFields content={content} onChange={onChange} />;
+  if (kind === "listen_colour") return <ListenColourFields content={content} onChange={onChange} />;
   if (kind === "listening") {
     return (
       <div className="flex flex-col gap-4">
@@ -78,10 +118,23 @@ export function ContentFields({
           value={(content.media as Media | undefined) ?? null}
           onChange={(media) => onChange({ ...content, media: media ?? undefined })}
         />
+        <label className="flex items-start gap-2 text-sm" data-testid="listening-gate">
+          <input
+            type="checkbox"
+            checked={content.gate === true}
+            onChange={(e) => onChange({ ...content, gate: e.target.checked })}
+            className="mt-0.5 size-4 accent-ink"
+          />
+          <span>
+            Học sinh xem/nghe hết bài mới mở câu hỏi. Câu nào có “mốc giây” thì mở khi video/audio chạy đến
+            mốc đó (dùng được cả khi không bật ô này).
+          </span>
+        </label>
         <QuizItems
           items={(content.items as QuizDraft[] | undefined) ?? []}
           onChange={(items) => onChange({ ...content, items })}
           help="Câu hỏi về nội dung bài nghe, theo đúng thứ tự trong bài."
+          timed
         />
       </div>
     );
@@ -116,13 +169,18 @@ export function ContentFields({
             data-testid="passage-input"
           />
           <p className="text-xs text-ink-soft">
-            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi.
+            3–8 câu ngắn là vừa. Tối đa 1500 ký tự. Học sinh xem đoạn văn ở trên mỗi câu hỏi. Bài có tranh thì
+            có thể để trống đoạn văn (dạng “Look and read. Yes or no?”).
           </p>
         </fieldset>
+        <SceneFields
+          scene={(content.scene as SceneDraft | undefined) ?? null}
+          onChange={(scene) => onChange({ ...content, scene })}
+        />
         <QuizItems
           items={(content.items as QuizDraft[] | undefined) ?? []}
           onChange={(items) => onChange({ ...content, items })}
-          help="Câu hỏi về đoạn văn: Đúng/Sai hoặc chọn 1 đáp án."
+          help="Câu hỏi về đoạn văn hoặc tranh: Đúng/Sai hoặc chọn 1 đáp án."
         />
       </div>
     );
@@ -140,21 +198,35 @@ export function ContentFields({
 export function serializeContent(kind: PracticeKind, content: Content): Content {
   if (WORD_KINDS.includes(kind)) {
     const words = Array.isArray(content.words) ? (content.words as string[]) : [];
-    return words.length ? { words } : {};
+    // Review activities (D51) keep the topics they draw words from.
+    const units = Array.isArray(content.units) && content.units.length ? { units: content.units } : {};
+    return { ...units, ...(words.length ? { words } : {}) };
   }
   if (isSentenceKind(kind)) {
+    const items = ((content.items as SentenceDraft[] | undefined) ?? []).map((i) =>
+      normaliseSentence(kind, i),
+    );
+    if (kind === "translate") return { direction: content.direction === "vi_en" ? "vi_en" : "en_vi", items };
+    return { items };
+  }
+  if (kind === "phonics") return serializePhonics(content);
+  if (kind === "write_answer") return serializeWriteAnswer(content);
+  if (kind === "listen_colour") return serializeListenColour(content);
+  const items = ((content.items as QuizDraft[] | undefined) ?? []).map(normaliseQuiz);
+  if (kind === "listening") {
     return {
-      items: ((content.items as SentenceDraft[] | undefined) ?? []).map((i) => normaliseSentence(kind, i)),
+      ...(content.media ? { media: content.media } : {}),
+      ...(content.gate ? { gate: true } : {}),
+      items,
     };
   }
-  const items = ((content.items as QuizDraft[] | undefined) ?? []).map(normaliseQuiz);
-  if (kind === "listening") return content.media ? { media: content.media, items } : { items };
   if (kind === "reading") {
     const title = String(content.title ?? "").trim();
     return {
       emoji: toCode(String(content.emoji ?? "")) ?? (content.emoji as string | null | undefined) ?? null,
       ...(title ? { title } : {}),
       passage: String(content.passage ?? "").trim(),
+      ...serializeScene(content.scene as SceneDraft | null | undefined),
       items,
     };
   }
@@ -164,6 +236,115 @@ export function serializeContent(kind: PracticeKind, content: Content): Content 
       content: serializeContent(s.kind, s.content),
     })),
   };
+}
+
+// ----------------------------------------------------------------- scene ---
+
+type SceneDraft = { picture: string | null; labels: { name: string; x: number; y: number }[] };
+
+function serializeScene(scene: SceneDraft | null | undefined): { scene?: Scene } {
+  const picture = scene?.picture ? (toCode(scene.picture) ?? scene.picture) : null;
+  if (!picture) return {};
+  const labels = scene!.labels
+    .map((l) => ({ name: l.name.trim(), x: Math.round(l.x * 10) / 10, y: Math.round(l.y * 10) / 10 }))
+    .filter((l) => l.name);
+  return { scene: { picture, labels } };
+}
+
+/**
+ * The picture the questions are about (D68): pick a scene, type the names,
+ * then tap the picture to place the selected name.
+ */
+function SceneFields({
+  scene,
+  onChange,
+}: {
+  scene: SceneDraft | null;
+  onChange: (s: SceneDraft | null) => void;
+}) {
+  const [active, setActive] = useState(0);
+  const labels = scene?.labels ?? [];
+  const picture = scene?.picture ? (toCode(scene.picture) ?? scene.picture) : null;
+  const set = (next: Partial<SceneDraft>) => onChange({ picture: scene?.picture ?? null, labels, ...next });
+  const place = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!labels[active]) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+    set({ labels: labels.map((l, i) => (i === active ? { ...l, x, y } : l)) });
+  };
+  return (
+    <fieldset className={box} data-testid="scene-editor">
+      <legend className="px-1 text-sm font-semibold">Tranh (không bắt buộc)</legend>
+      <div className="flex flex-wrap items-center gap-2">
+        <ItemEmoji value={scene?.picture ?? null} onChange={(code) => set({ picture: code })} />
+        <span className="text-xs text-ink-soft">Chọn một tranh cảnh trong thư viện hình.</span>
+        {scene?.picture ? (
+          <Button type="button" variant="ghost" size="sm" onClick={() => onChange(null)}>
+            Bỏ tranh
+          </Button>
+        ) : null}
+      </div>
+      {picture ? (
+        <>
+          <div className="flex flex-col gap-2">
+            {labels.map((l, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="scene-label"
+                  checked={active === i}
+                  onChange={() => setActive(i)}
+                  aria-label={`Chọn tên ${i + 1} để đặt lên tranh`}
+                  className="size-4 accent-ink"
+                />
+                <Input
+                  value={l.name}
+                  onChange={(e) =>
+                    set({ labels: labels.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })
+                  }
+                  onFocus={() => setActive(i)}
+                  placeholder="Tên, ví dụ: Eva"
+                  aria-label={`Tên ${i + 1}`}
+                  maxLength={20}
+                  className="h-9 max-w-48"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => set({ labels: labels.filter((_, j) => j !== i) })}
+                  aria-label={`Xoá tên ${i + 1}`}
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                </Button>
+              </div>
+            ))}
+            {labels.length < 8 ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="self-start"
+                onClick={() => {
+                  set({ labels: [...labels, { name: "", x: 50, y: 10 }] });
+                  setActive(labels.length);
+                }}
+              >
+                <Plus className="size-4" aria-hidden="true" /> Thêm tên
+              </Button>
+            ) : null}
+          </div>
+          <p className="text-xs text-ink-soft">
+            Chọn một tên rồi bấm lên tranh, chỗ đặt tên (phía trên đầu nhân vật).
+          </p>
+          <div onClick={place} className="cursor-crosshair" data-testid="scene-place">
+            <ScenePicture scene={{ picture, labels: labels.filter((l) => l.name.trim()) }} />
+          </div>
+        </>
+      ) : null}
+    </fieldset>
+  );
 }
 
 // ----------------------------------------------------------- word picker ---
@@ -220,12 +401,14 @@ type SentenceDraft = {
   answer?: boolean | string;
   options?: string[];
   hint?: string;
+  explain?: string;
 };
 
 const SENTENCE_HELP: Record<string, string> = {
   true_false: "Mỗi câu: một hình, một câu tiếng Anh, và câu đó đúng hay sai với hình.",
   fill_blank: "Viết ___ (3 dấu gạch dưới) ở chỗ trống. Nhập đáp án đúng và 2 đáp án sai.",
   rearrange: "Viết câu đúng, hệ thống tự xáo trộn các từ cho học sinh sắp xếp (2–10 từ).",
+  translate: "Mỗi câu: câu gốc, nghĩa đúng và 2 nghĩa sai (gần giống để học sinh phải đọc kỹ).",
 };
 
 function SentenceItems({
@@ -252,25 +435,34 @@ function SentenceItems({
             <Input
               value={it.sentence}
               onChange={(e) => update(i, { sentence: e.target.value })}
-              placeholder={kind === "fill_blank" ? "A ___ can swim." : "This is a dog."}
+              placeholder={
+                kind === "fill_blank"
+                  ? "A ___ can swim."
+                  : kind === "translate"
+                    ? "I have got a cat."
+                    : "This is a dog."
+              }
               aria-label={`Câu ${i + 1}`}
               maxLength={200}
             />
             {kind === "true_false" ? (
-              <YesNo
-                name={`answer-${i}`}
-                value={it.answer === true}
-                onChange={(answer) => update(i, { answer })}
-                yes="Đúng với hình (Yes)"
-                no="Sai với hình (No)"
-              />
+              <>
+                <YesNo
+                  name={`answer-${i}`}
+                  value={it.answer === true}
+                  onChange={(answer) => update(i, { answer })}
+                  yes="Đúng với hình (Yes)"
+                  no="Sai với hình (No)"
+                />
+                <FullAnswerPreview sentence={it.sentence} answer={it.answer === true} />
+              </>
             ) : null}
-            {kind === "fill_blank" ? (
+            {kind === "fill_blank" || kind === "translate" ? (
               <div className="grid gap-2 sm:grid-cols-3">
                 <Input
                   value={typeof it.answer === "string" ? it.answer : ""}
                   onChange={(e) => update(i, { answer: e.target.value })}
-                  placeholder="Đáp án đúng"
+                  placeholder={kind === "translate" ? "Nghĩa đúng" : "Đáp án đúng"}
                   aria-label={`Đáp án đúng câu ${i + 1}`}
                   className="border-leaf"
                 />
@@ -290,6 +482,7 @@ function SentenceItems({
               </div>
             ) : null}
             <HintInput n={i + 1} value={it.hint ?? ""} onChange={(hint) => update(i, { hint })} />
+            <ExplainInput n={i + 1} value={it.explain ?? ""} onChange={(explain) => update(i, { explain })} />
           </li>
         ))}
       </ol>
@@ -299,13 +492,31 @@ function SentenceItems({
             ...items,
             kind === "true_false"
               ? { emoji: null, sentence: "", answer: true }
-              : kind === "fill_blank"
+              : kind === "fill_blank" || kind === "translate"
                 ? { emoji: null, sentence: "", answer: "", options: ["", "", ""] }
                 : { emoji: null, sentence: "" },
           ])
         }
       />
     </fieldset>
+  );
+}
+
+/** What pupils see when the activity uses full answers (D48). */
+function FullAnswerPreview({ sentence, answer }: { sentence: string; answer: boolean }) {
+  if (!sentence.trim()) return null;
+  const f = toYesNoQuestion(sentence);
+  return (
+    <p className="text-xs text-ink-soft" data-testid="full-answer-preview">
+      {f ? (
+        <>
+          Kiểu trả lời đầy đủ: <span className="font-semibold text-ink">{f.question}</span> →{" "}
+          <span className="font-semibold text-leaf">{answer ? f.yes : f.no}</span>
+        </>
+      ) : (
+        "Kiểu trả lời đầy đủ: câu này chưa đổi được thành câu hỏi, sẽ hiện nút Yes / No."
+      )}
+    </p>
   );
 }
 
@@ -320,16 +531,17 @@ function emojiCode(e: string | null | undefined): string | null {
   return e ? (toCode(e) ?? e) : null;
 }
 
-function hintOf(it: { hint?: string }): { hint?: string } {
+function hintOf(it: { hint?: string; explain?: string }): { hint?: string; explain?: string } {
   const h = it.hint?.trim();
-  return h ? { hint: h } : {};
+  const e = it.explain?.trim();
+  return { ...(h ? { hint: h } : {}), ...(e ? { explain: e } : {}) };
 }
 
 function normaliseSentence(kind: PracticeKind, it: SentenceDraft) {
   const emoji = emojiCode(it.emoji);
   const sentence = it.sentence.trim();
   if (kind === "true_false") return { emoji, sentence, answer: it.answer === true, ...hintOf(it) };
-  if (kind === "fill_blank") {
+  if (kind === "fill_blank" || kind === "translate") {
     const answer = typeof it.answer === "string" ? it.answer.trim() : "";
     const wrong = wrongOptions(it)
       .map((o) => o.trim())
@@ -342,13 +554,41 @@ function normaliseSentence(kind: PracticeKind, it: SentenceDraft) {
 // ------------------------------------------------------------ quiz items ---
 
 type QuizDraft =
-  | { type: "tf"; emoji?: string | null; sentence: string; answer: boolean; hint?: string }
-  | { type: "mc"; emoji?: string | null; question: string; answer: string; options: string[]; hint?: string };
+  | {
+      type: "tf";
+      emoji?: string | null;
+      sentence: string;
+      answer: boolean;
+      hint?: string;
+      explain?: string;
+      at?: number;
+    }
+  | {
+      type: "mc";
+      emoji?: string | null;
+      question: string;
+      answer: string;
+      options: string[];
+      hint?: string;
+      explain?: string;
+      at?: number;
+    };
+
+/** "1:20" / "80" → 80 seconds; "" → undefined (D50). */
+function parseAt(v: string): number | undefined {
+  const m = v.trim().match(/^(?:(\d{1,3}):)?(\d{1,4})$/);
+  if (!m) return undefined;
+  return Number(m[1] ?? 0) * 60 + Number(m[2]);
+}
+function formatAt(s: number): string {
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+const atOf = (it: { at?: number }) => (typeof it.at === "number" ? { at: it.at } : {});
 
 function normaliseQuiz(it: QuizDraft) {
   const emoji = emojiCode(it.emoji);
   if (it.type === "tf") {
-    return { type: "tf", emoji, sentence: it.sentence.trim(), answer: it.answer, ...hintOf(it) };
+    return { type: "tf", emoji, sentence: it.sentence.trim(), answer: it.answer, ...hintOf(it), ...atOf(it) };
   }
   const answer = it.answer.trim();
   const wrong = it.options
@@ -362,6 +602,7 @@ function normaliseQuiz(it: QuizDraft) {
     answer,
     options: [answer, ...wrong],
     ...hintOf(it),
+    ...atOf(it),
   };
 }
 
@@ -369,10 +610,13 @@ function QuizItems({
   items,
   onChange,
   help,
+  timed = false,
 }: {
   items: QuizDraft[];
   onChange: (items: QuizDraft[]) => void;
   help: string;
+  /** Listening: each question may open at a time in the recording (D50). */
+  timed?: boolean;
 }) {
   const set = (i: number, item: QuizDraft) => onChange(items.map((it, k) => (k === i ? item : it)));
   return (
@@ -385,6 +629,19 @@ function QuizItems({
             <ItemHeader n={i + 1} onRemove={() => onChange(items.filter((_, k) => k !== i))}>
               <ItemEmoji value={it.emoji ?? null} onChange={(emoji) => set(i, { ...it, emoji })} />
               <span className="text-xs text-ink-soft">(hình không bắt buộc)</span>
+              {timed ? (
+                <label className="ml-auto flex items-center gap-1 text-xs text-ink-soft">
+                  Mở ở
+                  <Input
+                    defaultValue={it.at === undefined ? "" : formatAt(it.at)}
+                    onChange={(e) => set(i, { ...it, at: parseAt(e.target.value) })}
+                    placeholder="1:20"
+                    aria-label={`Mốc thời gian câu ${i + 1}`}
+                    className="h-8 w-16 px-2 text-center text-sm"
+                    inputMode="numeric"
+                  />
+                </label>
+              ) : null}
             </ItemHeader>
             {it.type === "tf" ? (
               <>
@@ -432,6 +689,11 @@ function QuizItems({
               </>
             )}
             <HintInput n={i + 1} value={it.hint ?? ""} onChange={(hint) => set(i, { ...it, hint })} />
+            <ExplainInput
+              n={i + 1}
+              value={it.explain ?? ""}
+              onChange={(explain) => set(i, { ...it, explain })}
+            />
           </li>
         ))}
       </ol>
@@ -558,6 +820,7 @@ function MixedSteps({
   topicWords: TopicWord[];
 }) {
   const [nextKind, setNextKind] = useState<StepDraft["kind"]>("listen_choose");
+  const [dialog, ask] = useConfirm();
   const move = (i: number, d: -1 | 1) => {
     const j = i + d;
     if (j < 0 || j >= steps.length) return;
@@ -567,6 +830,7 @@ function MixedSteps({
   };
   return (
     <div className="flex flex-col gap-4" data-testid="mixed-editor">
+      {dialog}
       <p className="text-sm text-ink-soft">
         Ghép 2–{MIXED_MAX_STEPS} chặng thành một bài, ví dụ: Nghe chọn hình → Đọc hiểu → Sắp xếp câu → Nghe và
         viết từ. Mỗi chặng lấy tối đa 3 câu (dạng Nối: 1 lượt). Sao tính chung cho cả bài.
@@ -590,7 +854,15 @@ function MixedSteps({
                   variant="ghost"
                   size="sm"
                   className="text-berry"
-                  onClick={() => onChange(steps.filter((_, k) => k !== i))}
+                  onClick={async () => {
+                    if (
+                      await ask({
+                        title: `Xoá chặng ${i + 1}?`,
+                        body: "Chặng và các câu của nó bị xoá khi bấm Lưu.",
+                      })
+                    )
+                      onChange(steps.filter((_, k) => k !== i));
+                  }}
                   aria-label={`Xoá chặng ${i + 1}`}
                 >
                   <Trash2 aria-hidden="true" />
@@ -641,8 +913,10 @@ function ItemHeader({
   onRemove: () => void;
   children: React.ReactNode;
 }) {
+  const [dialog, ask] = useConfirm();
   return (
     <div className="flex items-center gap-2">
+      {dialog}
       <span className="text-sm font-semibold text-ink-soft">Câu {n}</span>
       {children}
       <Button
@@ -650,7 +924,9 @@ function ItemHeader({
         variant="ghost"
         size="sm"
         className="ml-auto text-berry"
-        onClick={onRemove}
+        onClick={async () => {
+          if (await ask({ title: `Xoá câu ${n}?`, body: "Câu bị xoá khi bấm Lưu." })) onRemove();
+        }}
         aria-label={`Xoá câu ${n}`}
       >
         <Trash2 aria-hidden="true" />
@@ -703,6 +979,20 @@ function HintInput({ n, value, onChange }: { n: number; value: string; onChange:
   );
 }
 
+function ExplainInput({ n, value, onChange }: { n: number; value: string; onChange: (v: string) => void }) {
+  return (
+    <textarea
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder="📘 Giải thích sau khi trả lời (không bắt buộc), ví dụ: Dùng “an” trước từ bắt đầu bằng a, e, i, o, u."
+      aria-label={`Giải thích câu ${n}`}
+      maxLength={400}
+      rows={2}
+      className="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm"
+    />
+  );
+}
+
 function AddButton({ onClick, label = "Thêm câu" }: { onClick: () => void; label?: string }) {
   return (
     <div>
@@ -733,6 +1023,259 @@ function ItemEmoji({ value, onChange }: { value: string | null; onChange: (code:
       <span className="flex size-10 items-center justify-center rounded-md border border-line bg-surface">
         {src ? <Image src={src} alt="" width={30} height={30} unoptimized /> : null}
       </span>
+      <EmojiPickerButton
+        size="sm"
+        onPick={(code) => {
+          setText(codeToEmoji(code));
+          onChange(code);
+        }}
+      />
     </span>
   );
+}
+
+// ------------------------------------------- phonics and exam kinds (D61, D62) ---
+
+type PhonicsDraft = { answer: string; options: string[]; hint?: string; explain?: string };
+
+function PhonicsFields({ content, onChange }: { content: Content; onChange: (c: Content) => void }) {
+  const items = (content.items as PhonicsDraft[] | undefined) ?? [];
+  const set = (next: PhonicsDraft[]) => onChange({ ...content, items: next });
+  const update = (i: number, patch: Partial<PhonicsDraft>) =>
+    set(items.map((it, k) => (k === i ? { ...it, ...patch } : it)));
+  return (
+    <div className="flex flex-col gap-4" data-testid="phonics-editor">
+      <fieldset className={box}>
+        <legend className="px-1 text-sm font-semibold">Âm luyện</legend>
+        <div className="flex flex-wrap gap-2">
+          <Input
+            value={String(content.sound ?? "")}
+            onChange={(e) => onChange({ ...content, sound: e.target.value })}
+            placeholder="/b/"
+            aria-label="Âm"
+            maxLength={20}
+            className="w-32"
+          />
+          <Input
+            value={String(content.letters ?? "")}
+            onChange={(e) => onChange({ ...content, letters: e.target.value })}
+            placeholder="Cách viết, ví dụ: b"
+            aria-label="Cách viết âm"
+            maxLength={40}
+            className="w-56"
+          />
+        </div>
+        <p className="text-xs text-ink-soft">
+          Mỗi câu: 1 từ có âm này và 2 từ không có. Học sinh chạm vào từ để nghe, chọn từ có âm.
+        </p>
+      </fieldset>
+      <ol className="flex flex-col gap-3">
+        {items.map((it, i) => (
+          <li key={i} className={box}>
+            <ItemHeader n={i + 1} onRemove={() => set(items.filter((_, k) => k !== i))}>
+              {null}
+            </ItemHeader>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <Input
+                value={it.answer}
+                onChange={(e) =>
+                  update(i, { answer: e.target.value, options: [e.target.value, ...it.options.slice(1)] })
+                }
+                placeholder="Từ có âm (bag)"
+                aria-label={`Từ có âm, câu ${i + 1}`}
+              />
+              {[1, 2].map((k) => (
+                <Input
+                  key={k}
+                  value={it.options[k] ?? ""}
+                  onChange={(e) => {
+                    const options = [...it.options];
+                    options[k] = e.target.value;
+                    update(i, { options });
+                  }}
+                  placeholder={k === 1 ? "Từ khác (cat)" : "Từ khác (dog)"}
+                  aria-label={`Từ khác ${k}, câu ${i + 1}`}
+                />
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <AddButton onClick={() => set([...items, { answer: "", options: ["", "", ""] }])} />
+    </div>
+  );
+}
+
+function serializePhonics(content: Content): Content {
+  const letters = String(content.letters ?? "").trim();
+  const items = ((content.items as PhonicsDraft[] | undefined) ?? []).map((it) => {
+    const answer = it.answer.trim();
+    const others = it.options
+      .slice(1)
+      .map((o) => o.trim())
+      .filter(Boolean);
+    return { answer, options: [answer, ...others], ...hintOf(it) };
+  });
+  return { sound: String(content.sound ?? "").trim(), ...(letters ? { letters } : {}), items };
+}
+
+type WriteDraft = {
+  emoji?: string | null;
+  question: string;
+  say?: string;
+  answers: string[];
+  hint?: string;
+  explain?: string;
+};
+
+function WriteAnswerFields({ content, onChange }: { content: Content; onChange: (c: Content) => void }) {
+  const items = (content.items as WriteDraft[] | undefined) ?? [];
+  const set = (next: WriteDraft[]) => onChange({ ...content, items: next });
+  const update = (i: number, patch: Partial<WriteDraft>) =>
+    set(items.map((it, k) => (k === i ? { ...it, ...patch } : it)));
+  return (
+    <div className="flex flex-col gap-4" data-testid="write-answer-editor">
+      <p className="text-sm text-ink-soft">
+        Dạng đề Cambridge: nhìn hình (hoặc nghe câu được đọc) rồi viết 1–3 từ. Nhiều đáp án đúng thì cách nhau
+        bằng dấu “/”, ví dụ: <code>two / 2</code>.
+      </p>
+      <ol className="flex flex-col gap-3">
+        {items.map((it, i) => (
+          <li key={i} className={box}>
+            <ItemHeader n={i + 1} onRemove={() => set(items.filter((_, k) => k !== i))}>
+              <ItemEmoji value={it.emoji ?? null} onChange={(emoji) => update(i, { emoji })} />
+            </ItemHeader>
+            <Input
+              value={it.question}
+              onChange={(e) => update(i, { question: e.target.value })}
+              placeholder="How many cats are there?"
+              aria-label={`Câu hỏi ${i + 1}`}
+              maxLength={200}
+            />
+            <Input
+              value={it.say ?? ""}
+              onChange={(e) => update(i, { say: e.target.value })}
+              placeholder="Câu được đọc cho học sinh nghe (không bắt buộc)"
+              aria-label={`Câu đọc ${i + 1}`}
+              maxLength={400}
+            />
+            <Input
+              value={it.answers.join(" / ")}
+              onChange={(e) => update(i, { answers: e.target.value.split("/").map((x) => x.trimStart()) })}
+              placeholder="two / 2"
+              aria-label={`Đáp án câu ${i + 1}`}
+            />
+          </li>
+        ))}
+      </ol>
+      <AddButton onClick={() => set([...items, { emoji: null, question: "", answers: [""] }])} />
+    </div>
+  );
+}
+
+function serializeWriteAnswer(content: Content): Content {
+  return {
+    items: ((content.items as WriteDraft[] | undefined) ?? []).map((it) => {
+      const say = (it.say ?? "").trim();
+      return {
+        emoji: emojiCode(it.emoji),
+        question: it.question.trim(),
+        ...(say ? { say } : {}),
+        answers: it.answers.map((a) => a.trim()).filter(Boolean),
+        ...hintOf(it),
+      };
+    }),
+  };
+}
+
+type ColourDraft = {
+  objects: string[];
+  target: number;
+  colour: Colour;
+  say: string;
+  hint?: string;
+  explain?: string;
+};
+
+const graphemes = (text: string) =>
+  [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)]
+    .map((g) => g.segment)
+    .filter((g) => g.trim());
+
+function ListenColourFields({ content, onChange }: { content: Content; onChange: (c: Content) => void }) {
+  const items = (content.items as ColourDraft[] | undefined) ?? [];
+  const set = (next: ColourDraft[]) => onChange({ ...content, items: next });
+  const update = (i: number, patch: Partial<ColourDraft>) =>
+    set(items.map((it, k) => (k === i ? { ...it, ...patch } : it)));
+  return (
+    <div className="flex flex-col gap-4" data-testid="listen-colour-editor">
+      <p className="text-sm text-ink-soft">
+        Dạng đề Cambridge (Listening part 4): học sinh nghe câu, chạm đúng hình rồi chọn đúng màu.
+      </p>
+      <ol className="flex flex-col gap-3">
+        {items.map((it, i) => (
+          <li key={i} className={box}>
+            <ItemHeader n={i + 1} onRemove={() => set(items.filter((_, k) => k !== i))}>
+              {null}
+            </ItemHeader>
+            <Input
+              value={it.objects.map((o) => (EMOJI_CODE_PATTERN.test(o) ? codeToEmoji(o) : o)).join("")}
+              onChange={(e) => update(i, { objects: graphemes(e.target.value).slice(0, 6) })}
+              placeholder="Dán 2–6 emoji: 🪁⚽🚲🐈"
+              aria-label={`Các hình, câu ${i + 1}`}
+              className="text-2xl"
+            />
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              Tô hình
+              <Select
+                value={String(it.target)}
+                onChange={(e) => update(i, { target: Number(e.target.value) })}
+                aria-label={`Hình cần tô, câu ${i + 1}`}
+                className="w-24"
+              >
+                {it.objects.map((o, k) => (
+                  <option key={k} value={k}>
+                    {EMOJI_CODE_PATTERN.test(o) ? codeToEmoji(o) : o}
+                  </option>
+                ))}
+              </Select>
+              màu
+              <Select
+                value={it.colour}
+                onChange={(e) => update(i, { colour: e.target.value as Colour })}
+                aria-label={`Màu, câu ${i + 1}`}
+                className="w-40"
+              >
+                {COLOURS.map((c) => (
+                  <option key={c} value={c}>
+                    {c} ({COLOUR_VI[c]})
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <Input
+              value={it.say}
+              onChange={(e) => update(i, { say: e.target.value })}
+              placeholder="Can you see the kite? Colour it blue."
+              aria-label={`Câu đọc, câu ${i + 1}`}
+              maxLength={200}
+            />
+          </li>
+        ))}
+      </ol>
+      <AddButton onClick={() => set([...items, { objects: [], target: 0, colour: "red", say: "" }])} />
+    </div>
+  );
+}
+
+function serializeListenColour(content: Content): Content {
+  return {
+    items: ((content.items as ColourDraft[] | undefined) ?? []).map((it) => ({
+      objects: it.objects.map((o) => (EMOJI_CODE_PATTERN.test(o) ? o : (toCode(o) ?? o))),
+      target: it.target,
+      colour: it.colour,
+      say: it.say.trim(),
+      ...hintOf(it),
+    })),
+  };
 }
