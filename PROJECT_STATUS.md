@@ -196,6 +196,11 @@ sinh", settings, voice panel, share) and results (5 views incl. "Từ/câu cả 
 D69. Migration 0045 turns the IPA on for all flashcards (new ones start with it on). Word IPA: public packs in
 `content/ipa.mts` (`scripts/make-ipa.mts`), words already in the database via `scripts/ipa-sql.mts` → private SQL.
 
+### Phase 1.14 — Before the first real class (2026-12-30, branch `milestone-1`)
+- Production smoke test of all 390 Starters activities as a pupil (phone): the 24 Revision word games took ~7 s and
+  failed when 4 opened at once; fixed (D70, PR #7). Now ~1.5 s, 0/48 failures.
+- Results page opens the class whose pupil practised last instead of the first class by code (D71).
+
 ### To deploy to the preview (owner)
 Supabase `shining-dev` → SQL Editor, in order (skip any already run):
 1. `supabase/migrations/20261110000013_practice.sql`
